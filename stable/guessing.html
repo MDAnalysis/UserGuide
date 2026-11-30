@@ -32,8 +32,8 @@
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
       <script src="_static/js/versions.js"></script>
     <script src="_static/js/theme.js"></script>
@@ -70,7 +70,7 @@
   
   
     <div class="version">
-      2.9.0
+      2.10.0
     </div>
   
 
@@ -227,29 +227,29 @@
 
 <span class="gp">In [2]: </span><span class="kn">from</span><span class="w"> </span><span class="nn">MDAnalysis.tests.datafiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">PRM12</span>
 
-<span class="gp">In [3]: </span><span class="n">u</span> <span class="o">=</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="n">PRM12</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="s2">&quot;default&quot;</span><span class="p">,</span> <span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;types&quot;</span><span class="p">,</span> <span class="s2">&quot;masses&quot;</span><span class="p">,</span> <span class="s2">&quot;bonds&quot;</span><span class="p">])</span>
+<span class="gp">In [3]: </span><span class="n">u</span> <span class="o">=</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="n">PRM12</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="s2">"default"</span><span class="p">,</span> <span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">"types"</span><span class="p">,</span> <span class="s2">"masses"</span><span class="p">,</span> <span class="s2">"bonds"</span><span class="p">])</span>
 
 <span class="gp">In [4]: </span><span class="n">u</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">bonds</span>
 <span class="gh">Out[4]: </span><span class="go">&lt;TopologyGroup containing 8947 bonds&gt;</span>
 </pre></div>
 </div>
-<p>In general, guessing at Universe creation works very similarly to guessing using the <a class="reference internal" href="#guess-topologyattrs"><span class="std std-ref">guess_TopologyAttrs method</span></a> interface documented below. The main difference is that passing guesser-specific keyword arguments such as <code class="docutils literal notranslate"><span class="pre">fudge_factor</span></code> and <code class="docutils literal notranslate"><span class="pre">vdwradii</span></code> into Universe creation is <strong>now deprecated and will be removed in version 3.0</strong>. Instead, we recommend specifying these arguments through an explicit call to the <a class="reference external" href="https://docs.mdanalysis.org/2.9.0/documentation_pages/core/universe.html#MDAnalysis.core.universe.Universe.guess_TopologyAttrs" title="(in MDAnalysis v2.9.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">guess_TopologyAttrs()</span></code></a>.</p>
+<p>In general, guessing at Universe creation works very similarly to guessing using the <a class="reference internal" href="#guess-topologyattrs"><span class="std std-ref">guess_TopologyAttrs method</span></a> interface documented below. The main difference is that passing guesser-specific keyword arguments such as <code class="docutils literal notranslate"><span class="pre">fudge_factor</span></code> and <code class="docutils literal notranslate"><span class="pre">vdwradii</span></code> into Universe creation is <strong>now deprecated and will be removed in version 3.0</strong>. Instead, we recommend specifying these arguments through an explicit call to the <a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/core/universe.html#MDAnalysis.core.universe.Universe.guess_TopologyAttrs" title="(in MDAnalysis v2.10.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">guess_TopologyAttrs()</span></code></a>.</p>
 </section>
 <section id="guessing-using-the-guess-topologyattrs-interface">
 <span id="guess-topologyattrs"></span><h2>Guessing using the <code class="docutils literal notranslate"><span class="pre">guess_TopologyAttrs()</span></code> interface<a class="headerlink" href="#guessing-using-the-guess-topologyattrs-interface" title="Link to this heading"></a></h2>
-<p>Topology attributes can also be guessed after <a class="reference external" href="https://docs.mdanalysis.org/2.9.0/documentation_pages/core/universe.html#MDAnalysis.core.universe.Universe" title="(in MDAnalysis v2.9.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Universe</span></code></a> creation using the <a class="reference external" href="https://docs.mdanalysis.org/2.9.0/documentation_pages/core/universe.html#MDAnalysis.core.universe.Universe.guess_TopologyAttrs" title="(in MDAnalysis v2.9.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">guess_TopologyAttrs()</span></code></a> method. The <code class="docutils literal notranslate"><span class="pre">to_guess</span></code>, <code class="docutils literal notranslate"><span class="pre">force_guess</span></code>, and <code class="docutils literal notranslate"><span class="pre">context</span></code> keywords are used to specify which attributes to guess, which attributes to forcibly re-guess, and which guesser to use, respectively. These three keywords perform the same way here as they do in Universe creation.</p>
+<p>Topology attributes can also be guessed after <a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/core/universe.html#MDAnalysis.core.universe.Universe" title="(in MDAnalysis v2.10.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Universe</span></code></a> creation using the <a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/core/universe.html#MDAnalysis.core.universe.Universe.guess_TopologyAttrs" title="(in MDAnalysis v2.10.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">guess_TopologyAttrs()</span></code></a> method. The <code class="docutils literal notranslate"><span class="pre">to_guess</span></code>, <code class="docutils literal notranslate"><span class="pre">force_guess</span></code>, and <code class="docutils literal notranslate"><span class="pre">context</span></code> keywords are used to specify which attributes to guess, which attributes to forcibly re-guess, and which guesser to use, respectively. These three keywords perform the same way here as they do in Universe creation.</p>
 <p>As with <code class="xref py py-class docutils literal notranslate"><span class="pre">Universe</span></code> creation, the <a class="reference internal" href="formats/guessers/default.html#default-guesser"><span class="std std-ref">DefaultGuesser</span></a> is used as the default <code class="docutils literal notranslate"><span class="pre">context</span></code>. The following example demonstrates how to guess atom types and masses after Universe creation.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [5]: </span><span class="n">u</span> <span class="o">=</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="n">PRM12</span><span class="p">,</span> <span class="n">to_guess</span><span class="o">=</span><span class="p">[])</span> <span class="c1"># in v2.8.0 masses and types are guessed by default</span>
 
-<span class="gp">In [6]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;types&quot;</span><span class="p">,</span> <span class="s2">&quot;masses&quot;</span><span class="p">])</span>
+<span class="gp">In [6]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">"types"</span><span class="p">,</span> <span class="s2">"masses"</span><span class="p">])</span>
 
 <span class="gp">In [7]: </span><span class="n">u</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">types</span>
 <span class="gh">Out[7]: </span>
-<span class="go">array([&#39;HO&#39;, &#39;OH&#39;, &#39;CI&#39;, ..., &#39;OW&#39;, &#39;HW&#39;, &#39;HW&#39;],</span>
+<span class="go">array(['HO', 'OH', 'CI', ..., 'OW', 'HW', 'HW'],</span>
 <span class="go">      shape=(8923,), dtype=object)</span>
 </pre></div>
 </div>
-<p>The context can be specified either using a string (e.g., <code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code>) or an already created <em>Guesser</em> object (which will have been derived from the base class <a class="reference external" href="https://docs.mdanalysis.org/2.9.0/documentation_pages/guesser_modules/base.html#MDAnalysis.guesser.base.GuesserBase" title="(in MDAnalysis v2.9.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">GuesserBase</span></code></a>). It may be convenient to pass in an already-created <em>Guesser</em> object (such as the <a class="reference external" href="https://docs.mdanalysis.org/2.9.0/documentation_pages/guesser_modules/default_guesser.html#MDAnalysis.guesser.default_guesser.DefaultGuesser" title="(in MDAnalysis v2.9.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DefaultGuesser</span></code></a>) if there are particular keywords you want to use in guessing methods, such as the <code class="docutils literal notranslate"><span class="pre">fudge_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">vdwradii</span></code> or <code class="docutils literal notranslate"><span class="pre">lower_bound</span></code> keywords for controlling bond guessing. However, if additional keyword arguments are passed into <a class="reference external" href="https://docs.mdanalysis.org/2.9.0/documentation_pages/core/universe.html#MDAnalysis.core.universe.Universe.guess_TopologyAttrs" title="(in MDAnalysis v2.9.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">guess_TopologyAttrs()</span></code></a>, they will <strong>replace</strong> any existing arguments inside the guesser.</p>
+<p>The context can be specified either using a string (e.g., <code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code>) or an already created <em>Guesser</em> object (which will have been derived from the base class <a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/guesser_modules/base.html#MDAnalysis.guesser.base.GuesserBase" title="(in MDAnalysis v2.10.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">GuesserBase</span></code></a>). It may be convenient to pass in an already-created <em>Guesser</em> object (such as the <a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/guesser_modules/default_guesser.html#MDAnalysis.guesser.default_guesser.DefaultGuesser" title="(in MDAnalysis v2.10.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DefaultGuesser</span></code></a>) if there are particular keywords you want to use in guessing methods, such as the <code class="docutils literal notranslate"><span class="pre">fudge_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">vdwradii</span></code> or <code class="docutils literal notranslate"><span class="pre">lower_bound</span></code> keywords for controlling bond guessing. However, if additional keyword arguments are passed into <a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/core/universe.html#MDAnalysis.core.universe.Universe.guess_TopologyAttrs" title="(in MDAnalysis v2.10.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">guess_TopologyAttrs()</span></code></a>, they will <strong>replace</strong> any existing arguments inside the guesser.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [8]: </span><span class="kn">from</span><span class="w"> </span><span class="nn">MDAnalysis.guesser</span><span class="w"> </span><span class="kn">import</span> <span class="n">DefaultGuesser</span>
 
 <span class="gp">In [9]: </span><span class="kn">from</span><span class="w"> </span><span class="nn">MDAnalysis.tests.datafiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">CONECT</span>    <span class="c1"># example data file</span>
@@ -258,20 +258,20 @@
 
 <span class="gp">In [11]: </span><span class="n">guesser</span> <span class="o">=</span> <span class="n">DefaultGuesser</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">fudge_factor</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span>
 
-<span class="gp">In [12]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;bonds&quot;</span><span class="p">],</span> <span class="n">context</span><span class="o">=</span><span class="n">guesser</span><span class="p">,</span> <span class="n">fudge_factor</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="gp">In [12]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">"bonds"</span><span class="p">],</span> <span class="n">context</span><span class="o">=</span><span class="n">guesser</span><span class="p">,</span> <span class="n">fudge_factor</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 
-<span class="gp">In [13]: </span><span class="n">guesser</span><span class="o">.</span><span class="n">_kwargs</span><span class="p">[</span><span class="s2">&quot;fudge_factor&quot;</span><span class="p">]</span>
+<span class="gp">In [13]: </span><span class="n">guesser</span><span class="o">.</span><span class="n">_kwargs</span><span class="p">[</span><span class="s2">"fudge_factor"</span><span class="p">]</span>
 <span class="gh">Out[13]: </span><span class="go">0.5</span>
 </pre></div>
 </div>
 <section id="forcibly-re-guessing">
 <h3>Forcibly re-guessing<a class="headerlink" href="#forcibly-re-guessing" title="Link to this heading"></a></h3>
 <p>MDAnalysis will preferentially read topology attributes from file instead of re-guessing them, even if the attribute is passed into <code class="docutils literal notranslate"><span class="pre">to_guess</span></code>. For example, below, the <code class="docutils literal notranslate"><span class="pre">types</span></code> attributes reflects the actual atom types in the file.</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [14]: </span><span class="n">u</span> <span class="o">=</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="n">PRM12</span><span class="p">,</span> <span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;types&quot;</span><span class="p">,</span> <span class="s2">&quot;masses&quot;</span><span class="p">])</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [14]: </span><span class="n">u</span> <span class="o">=</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="n">PRM12</span><span class="p">,</span> <span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">"types"</span><span class="p">,</span> <span class="s2">"masses"</span><span class="p">])</span>
 
 <span class="gp">In [15]: </span><span class="n">u</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">types</span>
 <span class="gh">Out[15]: </span>
-<span class="go">array([&#39;HO&#39;, &#39;OH&#39;, &#39;CI&#39;, ..., &#39;OW&#39;, &#39;HW&#39;, &#39;HW&#39;],</span>
+<span class="go">array(['HO', 'OH', 'CI', ..., 'OW', 'HW', 'HW'],</span>
 <span class="go">      shape=(8923,), dtype=object)</span>
 </pre></div>
 </div>
@@ -280,10 +280,10 @@
 <p>In cases where the attribute is only present for <em>some</em> atoms in the file (e.g. a patchy element column in a PDB), MDAnalysis will only guess the attribute for atoms where it is not present in the file.</p>
 </div>
 <p>To force MDAnalysis to re-guess a TopologyAttr, pass in the attribute to the <code class="docutils literal notranslate"><span class="pre">force_guess</span></code> keyword. This will force MDAnalysis to guess the attribute even if it is present in the file.</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [16]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;types&quot;</span><span class="p">],</span> <span class="n">force_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;types&quot;</span><span class="p">])</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [16]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">"types"</span><span class="p">],</span> <span class="n">force_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">"types"</span><span class="p">])</span>
 
 <span class="gp">In [17]: </span><span class="n">u</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">types</span>
-<span class="gh">Out[17]: </span><span class="go">array([&#39;H&#39;, &#39;O&#39;, &#39;C&#39;, ..., &#39;O&#39;, &#39;H&#39;, &#39;H&#39;], shape=(8923,), dtype=object)</span>
+<span class="gh">Out[17]: </span><span class="go">array(['H', 'O', 'C', ..., 'O', 'H', 'H'], shape=(8923,), dtype=object)</span>
 </pre></div>
 </div>
 </section>
@@ -293,33 +293,33 @@
 <p>Specifically, if these connectivity attributes are guessed, they are by default guessed <strong>additively</strong>. Therefore, if bonds and other objects are guessed twice, <strong>the bonds of the second guess are added on.</strong> Below, we see the number of bonds increase when guessed again with a looser criteria.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [18]: </span><span class="kn">from</span><span class="w"> </span><span class="nn">MDAnalysis.tests.datafiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">CONECT</span>
 
-<span class="gp">In [19]: </span><span class="n">u</span> <span class="o">=</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="n">CONECT</span><span class="p">,</span> <span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;bonds&quot;</span><span class="p">])</span>
+<span class="gp">In [19]: </span><span class="n">u</span> <span class="o">=</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="n">CONECT</span><span class="p">,</span> <span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">"bonds"</span><span class="p">])</span>
 
 <span class="gp">In [20]: </span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">bonds</span><span class="p">))</span>
 <span class="go">1922</span>
 
-<span class="gp">In [21]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;bonds&quot;</span><span class="p">],</span> <span class="n">fudge_factor</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span> <span class="c1"># looser</span>
+<span class="gp">In [21]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">"bonds"</span><span class="p">],</span> <span class="n">fudge_factor</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span> <span class="c1"># looser</span>
 
 <span class="gp">In [22]: </span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">bonds</span><span class="p">))</span>
 <span class="go">9385</span>
 </pre></div>
 </div>
 <p>However, the <strong>number of bonds doesn’t change when the bonds are guessed again with stricter criteria</strong> – no new bonds are found (and also no bonds are removed either, even if they do not match the new criteria):</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [23]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;bonds&quot;</span><span class="p">],</span> <span class="n">fudge_factor</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span> <span class="c1"># stricter</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [23]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">"bonds"</span><span class="p">],</span> <span class="n">fudge_factor</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span> <span class="c1"># stricter</span>
 
 <span class="gp">In [24]: </span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">bonds</span><span class="p">))</span>
 <span class="go">9385</span>
 </pre></div>
 </div>
 <p>Moreover, bonds are unique, so if the bonds are guessed again with the same criteria, the guessed bonds don’t change:</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [25]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;bonds&quot;</span><span class="p">],</span> <span class="n">fudge_factor</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span> <span class="c1"># same</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [25]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">"bonds"</span><span class="p">],</span> <span class="n">fudge_factor</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span> <span class="c1"># same</span>
 
 <span class="gp">In [26]: </span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">bonds</span><span class="p">))</span>
 <span class="go">9385</span>
 </pre></div>
 </div>
 <p>However, if you want to forcibly overwrite all existing bonds, angles, dihedrals or impropers, you can pass the object to the <code class="docutils literal notranslate"><span class="pre">force_guess</span></code> keyword. This will <strong>remove all existing objects of that type before guessing.</strong> Below, we see the number of bonds has shrunk when guessed with stricter criteria:</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [27]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;bonds&quot;</span><span class="p">],</span> <span class="n">force_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;bonds&quot;</span><span class="p">],</span> <span class="n">fudge_factor</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [27]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">"bonds"</span><span class="p">],</span> <span class="n">force_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">"bonds"</span><span class="p">],</span> <span class="n">fudge_factor</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 
 <span class="gp">In [28]: </span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">bonds</span><span class="p">))</span>
 <span class="go">1912</span>
@@ -328,7 +328,7 @@
 </section>
 <section id="order-of-guessing">
 <h3>Order of guessing<a class="headerlink" href="#order-of-guessing" title="Link to this heading"></a></h3>
-<p>The order of the attributes guessed can matter in some cases. For example, bond guessing with the <a class="reference external" href="https://docs.mdanalysis.org/2.9.0/documentation_pages/guesser_modules/default_guesser.html#MDAnalysis.guesser.default_guesser.DefaultGuesser" title="(in MDAnalysis v2.9.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DefaultGuesser</span></code></a> relies on looking up the vdW radii of the atoms involved by their atom <code class="docutils literal notranslate"><span class="pre">type</span></code>. That means that for file formats where the atom <code class="docutils literal notranslate"><span class="pre">type</span></code> is not a valid element, the atom <code class="docutils literal notranslate"><span class="pre">type</span></code> must be forcefully re-guessed for bond-guessing to work.</p>
+<p>The order of the attributes guessed can matter in some cases. For example, bond guessing with the <a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/guesser_modules/default_guesser.html#MDAnalysis.guesser.default_guesser.DefaultGuesser" title="(in MDAnalysis v2.10.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DefaultGuesser</span></code></a> relies on looking up the vdW radii of the atoms involved by their atom <code class="docutils literal notranslate"><span class="pre">type</span></code>. That means that for file formats where the atom <code class="docutils literal notranslate"><span class="pre">type</span></code> is not a valid element, the atom <code class="docutils literal notranslate"><span class="pre">type</span></code> must be forcefully re-guessed for bond-guessing to work.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The behaviour of looking up radii by <em>type</em> will likely change to looking up by <em>element</em> in version 3.0.</p>
@@ -339,22 +339,22 @@
 <span class="gp">In [30]: </span><span class="n">u</span> <span class="o">=</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="n">PSF</span><span class="p">,</span> <span class="n">DCD</span><span class="p">)</span>
 
 <span class="gp">In [31]: </span><span class="nb">print</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">types</span><span class="p">)</span>
-<span class="go">[&#39;56&#39; &#39;2&#39; &#39;2&#39; ... &#39;32&#39; &#39;72&#39; &#39;72&#39;]</span>
+<span class="go">['56' '2' '2' ... '32' '72' '72']</span>
 
-<span class="gp">In [32]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;bonds&quot;</span><span class="p">])</span>
+<span class="gp">In [32]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">"bonds"</span><span class="p">])</span>
 <span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">ValueError</span><span class="g g-Whitespace">                                </span>Traceback (most recent call last)
 <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">32</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;bonds&quot;</span><span class="p">])</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">"bonds"</span><span class="p">])</span>
 
-<span class="nn">File ~/micromamba/envs/mda-user-guide/lib/python3.10/site-packages/MDAnalysis/core/universe.py:1667,</span> in <span class="ni">Universe.guess_TopologyAttrs</span><span class="nt">(self, context, to_guess, force_guess, error_if_missing, **kwargs)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1665</span> <span class="n">fg</span> <span class="o">=</span>  <span class="n">attr</span> <span class="ow">in</span> <span class="n">force_guess</span>
-<span class="g g-Whitespace">   </span><span class="mi">1666</span> <span class="k">try</span><span class="p">:</span>
-<span class="ne">-&gt; </span><span class="mi">1667</span>     <span class="n">values</span> <span class="o">=</span> <span class="n">guesser</span><span class="o">.</span><span class="n">guess_attr</span><span class="p">(</span><span class="n">attr</span><span class="p">,</span> <span class="n">fg</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1668</span> <span class="k">except</span> <span class="n">NoDataError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-<span class="g g-Whitespace">   </span><span class="mi">1669</span>     <span class="k">if</span> <span class="n">error_if_missing</span> <span class="ow">or</span> <span class="n">fg</span><span class="p">:</span>
+<span class="nn">File ~/micromamba/envs/mda-user-guide/lib/python3.12/site-packages/MDAnalysis/core/universe.py:1911,</span> in <span class="ni">Universe.guess_TopologyAttrs</span><span class="nt">(self, context, to_guess, force_guess, error_if_missing, **kwargs)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1909</span> <span class="n">fg</span> <span class="o">=</span> <span class="n">attr</span> <span class="ow">in</span> <span class="n">force_guess</span>
+<span class="g g-Whitespace">   </span><span class="mi">1910</span> <span class="k">try</span><span class="p">:</span>
+<span class="ne">-&gt; </span><span class="mi">1911</span>     <span class="n">values</span> <span class="o">=</span> <span class="n">guesser</span><span class="o">.</span><span class="n">guess_attr</span><span class="p">(</span><span class="n">attr</span><span class="p">,</span> <span class="n">fg</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1912</span> <span class="k">except</span> <span class="n">NoDataError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">1913</span>     <span class="k">if</span> <span class="n">error_if_missing</span> <span class="ow">or</span> <span class="n">fg</span><span class="p">:</span>
 
-<span class="nn">File ~/micromamba/envs/mda-user-guide/lib/python3.10/site-packages/MDAnalysis/guesser/base.py:163,</span> in <span class="ni">GuesserBase.guess_attr</span><span class="nt">(self, attr_to_guess, force_guess)</span>
+<span class="nn">File ~/micromamba/envs/mda-user-guide/lib/python3.12/site-packages/MDAnalysis/guesser/base.py:163,</span> in <span class="ni">GuesserBase.guess_attr</span><span class="nt">(self, attr_to_guess, force_guess)</span>
 <span class="g g-Whitespace">    </span><span class="mi">159</span> <span class="c1"># Connection attributes should be just returned as they are always</span>
 <span class="g g-Whitespace">    </span><span class="mi">160</span> <span class="c1"># appended to the Universe. ``force_guess`` handling should happen</span>
 <span class="g g-Whitespace">    </span><span class="mi">161</span> <span class="c1"># at Universe level.</span>
@@ -363,30 +363,30 @@
 <span class="g g-Whitespace">    </span><span class="mi">165</span> <span class="c1"># check if the topology already has the attribute to partially guess it</span>
 <span class="g g-Whitespace">    </span><span class="mi">166</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_universe</span><span class="o">.</span><span class="n">atoms</span><span class="p">,</span> <span class="n">attr_to_guess</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">force_guess</span><span class="p">:</span>
 
-<span class="nn">File ~/micromamba/envs/mda-user-guide/lib/python3.10/site-packages/MDAnalysis/guesser/default_guesser.py:438,</span> in <span class="ni">DefaultGuesser.guess_bonds</span><span class="nt">(self, atoms, coords)</span>
+<span class="nn">File ~/micromamba/envs/mda-user-guide/lib/python3.12/site-packages/MDAnalysis/guesser/default_guesser.py:438,</span> in <span class="ni">DefaultGuesser.guess_bonds</span><span class="nt">(self, atoms, coords)</span>
 <span class="g g-Whitespace">    </span><span class="mi">436</span> <span class="c1"># check that all types have a defined vdw</span>
 <span class="g g-Whitespace">    </span><span class="mi">437</span> <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">val</span> <span class="ow">in</span> <span class="n">vdwradii</span> <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">atomtypes</span><span class="p">)):</span>
 <span class="ne">--&gt; </span><span class="mi">438</span>     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
 <span class="g g-Whitespace">    </span><span class="mi">439</span>         <span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">440</span>             <span class="s2">&quot;vdw radii for types: &quot;</span>
-<span class="g g-Whitespace">    </span><span class="mi">441</span>             <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">440</span>             <span class="s2">"vdw radii for types: "</span>
+<span class="g g-Whitespace">    </span><span class="mi">441</span>             <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
 <span class="g g-Whitespace">    </span><span class="mi">442</span>                 <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">atomtypes</span><span class="p">)</span> <span class="k">if</span> <span class="n">t</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">vdwradii</span><span class="p">]</span>
 <span class="g g-Whitespace">    </span><span class="mi">443</span>             <span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">444</span>             <span class="o">+</span> <span class="s2">&quot;. These can be defined manually using the&quot;</span>
-<span class="g g-Whitespace">    </span><span class="mi">445</span>             <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot; keyword &#39;vdwradii&#39;&quot;</span>
+<span class="g g-Whitespace">    </span><span class="mi">444</span>             <span class="o">+</span> <span class="s2">". These can be defined manually using the"</span>
+<span class="g g-Whitespace">    </span><span class="mi">445</span>             <span class="o">+</span> <span class="sa">f</span><span class="s2">" keyword 'vdwradii'"</span>
 <span class="g g-Whitespace">    </span><span class="mi">446</span>         <span class="p">)</span>
 <span class="g g-Whitespace">    </span><span class="mi">447</span>     <span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">449</span> <span class="n">lower_bound</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lower_bound&quot;</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">451</span> <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;box&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">449</span> <span class="n">lower_bound</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"lower_bound"</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">451</span> <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"box"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
-<span class="ne">ValueError</span>: vdw radii for types: 21, 22, 26, 1, 31, 30, 9, 72, 32, 55, 5, 23, 10, 2, 52, 7, 56, 51, 25, 3, 81, 6, 29, 57, 24, 73, 70, 20, 54, 50. These can be defined manually using the keyword &#39;vdwradii&#39;
+<span class="ne">ValueError</span>: vdw radii for types: 24, 81, 23, 51, 57, 30, 25, 1, 9, 20, 72, 6, 21, 52, 56, 55, 5, 2, 3, 54, 32, 10, 31, 22, 29, 50, 7, 70, 26, 73. These can be defined manually using the keyword 'vdwradii'
 </pre></div>
 </div>
 <p>However, the snippet below will re-guess the types, and now bond-guessing can work as the elements have vdW radii defined:</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;types&quot;</span><span class="p">,</span> <span class="s2">&quot;bonds&quot;</span><span class="p">],</span> <span class="n">force_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;types&quot;</span><span class="p">])</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">"types"</span><span class="p">,</span> <span class="s2">"bonds"</span><span class="p">],</span> <span class="n">force_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">"types"</span><span class="p">])</span>
 
 <span class="gp">In [2]: </span><span class="nb">print</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">types</span><span class="p">)</span>
-<span class="go">[&#39;N&#39; &#39;H&#39; &#39;H&#39; ... &#39;C&#39; &#39;O&#39; &#39;O&#39;]</span>
+<span class="go">['N' 'H' 'H' ... 'C' 'O' 'O']</span>
 </pre></div>
 </div>
 </section>
@@ -404,7 +404,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2019-2025, Lily Wang, Irfan Alibay, Patricio Barletta, Cédric Bouysset, Rubén Chaves, Jan Domanski, Bjarne Feddersen, Mike Henry, Florent Langenfeld, Hugo MacDermott-Opeskin, Micaela Matta, Rocco Meli, Mahfuza Humayra Mohona, Paul Smith, Mieczyslaw Torchala, Mark Verma, Yuxuan Zhuang, Richard J. Gowers, and Oliver Beckstein..</p>
+    <p>&#169; Copyright 2019-2026, Lily Wang, Irfan Alibay, Patricio Barletta, Cédric Bouysset, Rubén Chaves, Jan Domanski, Bjarne Feddersen, Mike Henry, Florent Langenfeld, Hugo MacDermott-Opeskin, Micaela Matta, Rocco Meli, Mahfuza Humayra Mohona, Francesco Siciliani, Paul Smith, Mieczyslaw Torchala, Mark Verma, Yu-Yuan (Stuart) Yang, Yuxuan Zhuang, Richard J. Gowers, and Oliver Beckstein..</p>
   </div>
 
   

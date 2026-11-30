@@ -32,8 +32,8 @@
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
       <script src="_static/js/versions.js"></script>
     <script src="_static/js/theme.js"></script>
@@ -70,7 +70,7 @@
   
   
     <div class="version">
-      2.9.0
+      2.10.0
     </div>
   
 
@@ -168,7 +168,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#create-a-release-of-the-userguide">Create a release of the UserGuide</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#create-a-blog-post-outlining-the-release">Create a blog post outlining the release</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#increment-develop-branch-files-ready-for-the-next-version">Increment develop branch files ready for the next version</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#clean-up-old-developer-builds-of-the-documentation">Clean up old developer builds of the documentation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#clean-up-old-developement-builds">Clean up old developement builds</a></li>
 </ul>
 </li>
 </ul>
@@ -227,11 +227,11 @@
 <p>The <a class="reference external" href="https://github.com/MDAnalysis/mdanalysis/blob/develop/package/CHANGELOG">CHANGELOG</a> lists important changes for each release.</p>
 <p><em>MAJOR</em>, <em>MINOR</em> and <em>PATCH</em> numbers are integers that increase monotonically.</p>
 <p>The <strong>release number</strong> is set in <a class="reference external" href="https://github.com/MDAnalysis/mdanalysis/blob/develop/package/setup.py">setup.py</a> <em>and</em> in <code class="docutils literal notranslate"><span class="pre">MDAnalysis.__version__</span></code> (MDAnalysis/version.py), e.g.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">RELEASE</span> <span class="o">=</span> <span class="s1">&#39;0.7.5&#39;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">RELEASE</span> <span class="o">=</span> <span class="s1">'0.7.5'</span>
 </pre></div>
 </div>
 <p><strong>While the code is in development</strong> (i.e. whenever we are not preparing a release!) the release number gets the suffix <strong>-dev0</strong>, e.g.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">RELEASE</span> <span class="o">=</span> <span class="s1">&#39;0.7.6-dev0&#39;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">RELEASE</span> <span class="o">=</span> <span class="s1">'0.7.6-dev0'</span>
 </pre></div>
 </div>
 <p>so that people using the <a class="reference internal" href="contributing_code.html#branches-in-mdanalysis"><span class="std std-ref">develop branch</span></a> from the source repository can immediately see that it is not a final release. For example, “0.7.6-dev0” is the state <em>before</em> the 0.7.6 release.</p>
@@ -275,7 +275,7 @@
 <ol class="arabic">
 <li><p>Create a new tag from <code class="docutils literal notranslate"><span class="pre">develop</span></code> named <code class="docutils literal notranslate"><span class="pre">release-&lt;version_number&gt;</span></code> where <code class="docutils literal notranslate"><span class="pre">&lt;version_number&gt;</span></code> is the release version number (this tag contains a snapshot of the Python source files as they were when the release was created):</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>tag<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;release 0.7.5 of MDAnalysis and MDAnalysisTests&quot;</span><span class="w"> </span>release-0.7.5
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>tag<span class="w"> </span>-m<span class="w"> </span><span class="s2">"release 0.7.5 of MDAnalysis and MDAnalysisTests"</span><span class="w"> </span>release-0.7.5
 git<span class="w"> </span>push<span class="w"> </span>--tags<span class="w"> </span>origin
 </pre></div>
 </div>
@@ -293,7 +293,7 @@ pipx<span class="w"> </span>run<span class="w"> </span>build<span class="w"> </s
 </li>
 <li><p>Once committed, create a new tag based on <code class="docutils literal notranslate"><span class="pre">package-&lt;version_number&gt;</span></code> (this tag will contain a record of all the files as they were deployed to users for that version):</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>tag<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;package 0.7.5 of MDAnalysis and MDAnalysisTests&quot;</span><span class="w"> </span>package-0.7.5
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>tag<span class="w"> </span>-m<span class="w"> </span><span class="s2">"package 0.7.5 of MDAnalysis and MDAnalysisTests"</span><span class="w"> </span>package-0.7.5
 git<span class="w"> </span>push<span class="w"> </span>--tags<span class="w"> </span>origin
 </pre></div>
 </div>
@@ -367,6 +367,8 @@ python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> <
 </pre></div>
 </div>
 </li>
+<li><p>Define the <code class="docutils literal notranslate"><span class="pre">GITHUB_TOKEN</span></code> environment variable with a GitHub personal access token that has the <code class="docutils literal notranslate"><span class="pre">repo</span></code> scope.
+The access token is used by the script at the next step.</p></li>
 <li><p>Make a Pull Request with a re-generated <code class="docutils literal notranslate"><span class="pre">releases.md</span></code> which contains a copy of the GitHub release notes. This can be generated by doing:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>doc/source/scripts
@@ -377,13 +379,14 @@ python<span class="w"> </span>gen_release_notes.py
 </li>
 <li><p>Create a new release tag and upload them for the UserGuide repository.</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>tag<span class="w"> </span>-m<span class="w"> </span><span class="s1">&#39;release 2.6.1 of the MDAnalysis UserGuide&#39;</span><span class="w"> </span>release-2.6.1
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>tag<span class="w"> </span>-m<span class="w"> </span><span class="s1">'release 2.6.1 of the MDAnalysis UserGuide'</span><span class="w"> </span>release-2.6.1
 git<span class="w"> </span>push<span class="w"> </span>--tags<span class="w"> </span>origin
 </pre></div>
 </div>
 </div></blockquote>
 </li>
 <li><p>This will automatically trigger a Github Action to build a new set of docs for that release and upload them. Due to the large size of the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch on the UserGuide, this can be both slow and flaky, make sure to keep an eye out for any potential failures.</p></li>
+<li><p>Follow the instructions in the <a class="reference internal" href="#clean-up-old-development-builds">Clean up old development builds</a> section to remove old developer builds of the documentation.</p></li>
 </ol>
 </section>
 <section id="create-a-blog-post-outlining-the-release">
@@ -399,9 +402,10 @@ git<span class="w"> </span>push<span class="w"> </span>--tags<span class="w"> </
 <li><p>Once these changes are merged into the <code class="docutils literal notranslate"><span class="pre">develop</span></code> branch, message the developers on discord and GitHub Discussions letting them know that the feature freeze is over.</p></li>
 </ol>
 </section>
-<section id="clean-up-old-developer-builds-of-the-documentation">
-<h3>Clean up old developer builds of the documentation<a class="headerlink" href="#clean-up-old-developer-builds-of-the-documentation" title="Link to this heading"></a></h3>
-<p>Whilst new docs are automatically deployed on a release, old developer builds (appended with <code class="docutils literal notranslate"><span class="pre">-dev</span></code>) are not automatically cleaned up. To avoid causing large amounts of files being uploaded to GitHub Pages, we need to delete these old developer builds manually. To do this switch to the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch, delete these old files, and push the change directly. You should do this for both the core library and the UserGuide.</p>
+<section id="clean-up-old-developement-builds">
+<span id="clean-up-old-development-builds"></span><h3>Clean up old developement builds<a class="headerlink" href="#clean-up-old-developement-builds" title="Link to this heading"></a></h3>
+<p>Whilst new docs are automatically deployed on a release, old developer builds (appended with <code class="docutils literal notranslate"><span class="pre">-dev</span></code>) are not automatically cleaned up. To avoid causing large amounts of files being uploaded to GitHub Pages, we need to delete these old developer builds manually. To do this switch to the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch, make sure it is up to date with upstream (i.e., run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code> ), delete the old files, and push the change directly. You should do this for both the core library and the UserGuide.</p>
+<p>In addition, update <cite>versions.json</cite> to remove the old <cite>-dev</cite> entry.</p>
 <p>While this is still a manual procedure, you should also edit <cite>versions.json</cite> to remove the old dev links.</p>
 </section>
 </section>
@@ -418,7 +422,7 @@ git<span class="w"> </span>push<span class="w"> </span>--tags<span class="w"> </
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2019-2025, Lily Wang, Irfan Alibay, Patricio Barletta, Cédric Bouysset, Rubén Chaves, Jan Domanski, Bjarne Feddersen, Mike Henry, Florent Langenfeld, Hugo MacDermott-Opeskin, Micaela Matta, Rocco Meli, Mahfuza Humayra Mohona, Paul Smith, Mieczyslaw Torchala, Mark Verma, Yuxuan Zhuang, Richard J. Gowers, and Oliver Beckstein..</p>
+    <p>&#169; Copyright 2019-2026, Lily Wang, Irfan Alibay, Patricio Barletta, Cédric Bouysset, Rubén Chaves, Jan Domanski, Bjarne Feddersen, Mike Henry, Florent Langenfeld, Hugo MacDermott-Opeskin, Micaela Matta, Rocco Meli, Mahfuza Humayra Mohona, Francesco Siciliani, Paul Smith, Mieczyslaw Torchala, Mark Verma, Yu-Yuan (Stuart) Yang, Yuxuan Zhuang, Richard J. Gowers, and Oliver Beckstein..</p>
   </div>
 
   

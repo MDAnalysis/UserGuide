@@ -32,8 +32,8 @@
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
       <script src="_static/js/versions.js"></script>
     <script src="_static/js/theme.js"></script>
@@ -70,7 +70,7 @@
   
   
     <div class="version">
-      2.9.0
+      2.10.0
     </div>
   
 
@@ -197,20 +197,20 @@
 <span id="advanced-topology"></span><h1>Advanced topology concepts<a class="headerlink" href="#advanced-topology-concepts" title="Link to this heading"></a></h1>
 <section id="adding-a-residue-or-segment-to-a-universe">
 <span id="adding-residue"></span><h2>Adding a Residue or Segment to a Universe<a class="headerlink" href="#adding-a-residue-or-segment-to-a-universe" title="Link to this heading"></a></h2>
-<p>To add a <a class="reference external" href="https://docs.mdanalysis.org/2.9.0/documentation_pages/core/groups.html#MDAnalysis.core.groups.Residue" title="(in MDAnalysis v2.9.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Residue</span></code></a> or <a class="reference external" href="https://docs.mdanalysis.org/2.9.0/documentation_pages/core/groups.html#MDAnalysis.core.groups.Segment" title="(in MDAnalysis v2.9.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Segment</span></code></a> to a topology, use the <a class="reference external" href="https://docs.mdanalysis.org/2.9.0/documentation_pages/core/universe.html#MDAnalysis.core.universe.Universe.add_Residue" title="(in MDAnalysis v2.9.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Universe.add_Residue</span></code></a> or <a class="reference external" href="https://docs.mdanalysis.org/2.9.0/documentation_pages/core/universe.html#MDAnalysis.core.universe.Universe.add_Segment" title="(in MDAnalysis v2.9.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Universe.add_Segment</span></code></a> methods.</p>
+<p>To add a <a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/core/groups.html#MDAnalysis.core.groups.Residue" title="(in MDAnalysis v2.10.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Residue</span></code></a> or <a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/core/groups.html#MDAnalysis.core.groups.Segment" title="(in MDAnalysis v2.10.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Segment</span></code></a> to a topology, use the <a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/core/universe.html#MDAnalysis.core.universe.Universe.add_Residue" title="(in MDAnalysis v2.10.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Universe.add_Residue</span></code></a> or <a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/core/universe.html#MDAnalysis.core.universe.Universe.add_Segment" title="(in MDAnalysis v2.10.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Universe.add_Segment</span></code></a> methods.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">u</span> <span class="o">=</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="n">PSF</span><span class="p">,</span> <span class="n">DCD</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">u</span><span class="o">.</span><span class="n">segments</span>
 <span class="go">&lt;SegmentGroup with 1 segment&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">u</span><span class="o">.</span><span class="n">segments</span><span class="o">.</span><span class="n">segids</span>
-<span class="go">array([&#39;4AKE&#39;], dtype=object)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">newseg</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">add_Segment</span><span class="p">(</span><span class="n">segid</span><span class="o">=</span><span class="s1">&#39;X&#39;</span><span class="p">)</span>
+<span class="go">array(['4AKE'], dtype=object)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">newseg</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">add_Segment</span><span class="p">(</span><span class="n">segid</span><span class="o">=</span><span class="s1">'X'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">u</span><span class="o">.</span><span class="n">segments</span><span class="o">.</span><span class="n">segids</span>
-<span class="go">array([&#39;4AKE&#39;, &#39;X&#39;], dtype=object)</span>
+<span class="go">array(['4AKE', 'X'], dtype=object)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">newseg</span><span class="o">.</span><span class="n">atoms</span>
 <span class="go">&lt;AtomGroup with 0 atoms&gt;</span>
 </pre></div>
 </div>
-<p>To assign the last 100 residues from the <a class="reference external" href="https://docs.mdanalysis.org/2.9.0/documentation_pages/core/universe.html#MDAnalysis.core.universe.Universe" title="(in MDAnalysis v2.9.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Universe</span></code></a> to this new Segment:</p>
+<p>To assign the last 100 residues from the <a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/core/universe.html#MDAnalysis.core.universe.Universe" title="(in MDAnalysis v2.10.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Universe</span></code></a> to this new Segment:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">u</span><span class="o">.</span><span class="n">residues</span><span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">:]</span><span class="o">.</span><span class="n">segments</span> <span class="o">=</span> <span class="n">newseg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">newseg</span><span class="o">.</span><span class="n">atoms</span>
 <span class="go">&lt;AtomGroup with 1600 atoms&gt;</span>
@@ -224,8 +224,8 @@
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tpr</span> <span class="o">=</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="n">TPR</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">tpr</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">molecules</span>
 <span class="gt">Traceback (most recent call last):</span>
-<span class="gr">File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;</span>
-<span class="gr">File &quot;MDAnalysis/core/groups.py&quot;, line 2278, in __getattr__</span>
+<span class="gr">File "&lt;stdin&gt;", line 1, in &lt;module&gt;</span>
+<span class="gr">File "MDAnalysis/core/groups.py", line 2278, in __getattr__</span>
 <span class="gr">    cls=self.__class__.__name__, attr=attr))</span>
 <span class="gr">AttributeError</span>: <span class="n">AtomGroup has no attribute molecules</span>
 </pre></div>
@@ -234,7 +234,7 @@
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tpr</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">molnums</span>
 <span class="go">array([    0,     0,     0, ..., 11086, 11087, 11088])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">tpr</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">moltypes</span>
-<span class="go">array([&#39;AKeco&#39;, &#39;AKeco&#39;, &#39;AKeco&#39;, ..., &#39;NA+&#39;, &#39;NA+&#39;, &#39;NA+&#39;], dtype=object)</span>
+<span class="go">array(['AKeco', 'AKeco', 'AKeco', ..., 'NA+', 'NA+', 'NA+'], dtype=object)</span>
 </pre></div>
 </div>
 </section>
@@ -254,7 +254,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2019-2025, Lily Wang, Irfan Alibay, Patricio Barletta, Cédric Bouysset, Rubén Chaves, Jan Domanski, Bjarne Feddersen, Mike Henry, Florent Langenfeld, Hugo MacDermott-Opeskin, Micaela Matta, Rocco Meli, Mahfuza Humayra Mohona, Paul Smith, Mieczyslaw Torchala, Mark Verma, Yuxuan Zhuang, Richard J. Gowers, and Oliver Beckstein..</p>
+    <p>&#169; Copyright 2019-2026, Lily Wang, Irfan Alibay, Patricio Barletta, Cédric Bouysset, Rubén Chaves, Jan Domanski, Bjarne Feddersen, Mike Henry, Florent Langenfeld, Hugo MacDermott-Opeskin, Micaela Matta, Rocco Meli, Mahfuza Humayra Mohona, Francesco Siciliani, Paul Smith, Mieczyslaw Torchala, Mark Verma, Yu-Yuan (Stuart) Yang, Yuxuan Zhuang, Richard J. Gowers, and Oliver Beckstein..</p>
   </div>
 
   

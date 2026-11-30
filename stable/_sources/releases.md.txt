@@ -1,5 +1,50 @@
 # MDAnalysis Release Notes
 
+## Release 2.10.0 of MDAnalysis
+
+### Overview
+
+This is a minor release of MDAnalysis.
+
+This release supports NumPy 2.0+ and offers backwards compatibility through to NumPy 1.26.0
+
+Supported Python versions:
+  - 3.11, 3.12, 3.13, 3.14
+
+### Major features & changes
+
+See the [CHANGELOG](https://github.com/MDAnalysis/mdanalysis/blob/release-2.10.0/package/CHANGELOG) and our [release blog post](https://www.mdanalysis.org/blog/#mdanalysis-2.10-is-out) for more details.
+
+* Support for `dt` in XTC and TRR trajectories (PR #4908)
+* New parallelization support for the following analyses:
+  * `LinearDensity` (PR #5007)
+  * `PersistenceLength` (PR #5074)
+  * `InterRDF` and `InterRDF_s` (PR #4884)
+* Enable the selection of distance library backend in RDF analyses (PPR #5038)
+* Improve the speed of the GROMOS11 reader (PR #5080)
+* Improvements and refactoring of the RDKit inferring code (PR #4305)
+* Support for position and velocity reading from TPR files (PR #4873)
+* Support for non-linear time averaged MSD (PR #5066)
+* Support for interactive MD stream reading using the IMDReader (PR #4923)
+* Performance improvements to `InterRDF_s` (PR #5073)
+
+## New Contributors
+* [@namiroues](https://github.com/namiroues) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4941
+* [@lexi-x](https://github.com/lexi-x) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4987
+* [@BHM-Bob](https://github.com/BHM-Bob) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4961
+* [@yuyuan871111](https://github.com/yuyuan871111) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/5001
+* [@jpkrowe](https://github.com/jpkrowe) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4995
+* [@TRY-ER](https://github.com/TRY-ER) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/5000
+* [@Abdulrahman-PROG](https://github.com/Abdulrahman-PROG) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4951
+* [@pbuslaev](https://github.com/pbuslaev) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4908
+* [@tulga-rdn](https://github.com/tulga-rdn) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/5007
+* [@Gareth-elliott](https://github.com/Gareth-elliott) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/5038
+* [@schuhmc](https://github.com/schuhmc) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/5080
+* [@gitsirsha](https://github.com/gitsirsha) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/5066
+* [@Pradyumn-cloud](https://github.com/Pradyumn-cloud) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/5096
+* [@amruthesht](https://github.com/amruthesht) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4923
+* [@gitzhangch](https://github.com/gitzhangch) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/5073
+* [@raulloiscuns](https://github.com/raulloiscuns) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/5053
 
 ## Release 2.9.0 of MDAnalysis
 
@@ -268,12 +313,12 @@ See the [CHANGELOG](https://github.com/MDAnalysis/mdanalysis/blob/release-2.5.0/
 * [@chrispfae](https://github.com/chrispfae) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4009
 * [@ooprathamm](https://github.com/ooprathamm) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4010
 * [@MeetB7](https://github.com/MeetB7) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4022
-* [@v](https://github.com/v)-parmar made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4032
+* [@v-parmar](https://github.com/v-parmar) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4032
 * [@MoSchaeffler](https://github.com/MoSchaeffler) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4049
 * [@jandom](https://github.com/jandom) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4043
 * [@xhgchen](https://github.com/xhgchen) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4037
 * [@DrDomenicoMarson](https://github.com/DrDomenicoMarson) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4074
-* [@AHMED](https://github.com/AHMED)-salah00 made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4059
+* [@AHMED-salah00](https://github.com/AHMED-salah00) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4059
 * [@schlaicha](https://github.com/schlaicha) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4076
 * [@jvermaas](https://github.com/jvermaas) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4031
 * [@SophiaRuan](https://github.com/SophiaRuan) made their first contribution in https://github.com/MDAnalysis/mdanalysis/pull/4072

@@ -32,8 +32,8 @@
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
       <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
       <script defer="defer" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
@@ -72,7 +72,7 @@
   
   
     <div class="version">
-      2.9.0
+      2.10.0
     </div>
   
 
@@ -248,7 +248,7 @@ densities can be given in <span class="math notranslate nohighlight">\(g/cm^3\)<
 </tr>
 <tr class="row-even"><td><p>mass</p></td>
 <td><p>u</p></td>
-<td><p><span class="math notranslate nohighlight">\(1.66053906660(50) \times 10^{-27}\)</span> kg</p></td>
+<td><p><span class="math notranslate nohighlight">\(1.66053892103219 \times 10^{-27}\)</span> kg</p></td>
 </tr>
 <tr class="row-odd"><td><p>angle</p></td>
 <td><p>degrees</p></td>
@@ -256,13 +256,19 @@ densities can be given in <span class="math notranslate nohighlight">\(g/cm^3\)<
 </tr>
 </tbody>
 </table>
+<p>MDAnalysis units are currently based on the NIST <a class="reference external" href="https://physics.nist.gov/cuu/Constants/ArchiveASCII/allascii_2010.txt">CODATA 2010</a> values for
+physical constants. The unit of mass is not explicitly used but implicit in the
+units for force and energy via Avogadro’s constant <span class="math notranslate nohighlight">\(6.02214129(27) \times
+10^{23}\,\mathrm{mol}^{-1}\)</span> (in <a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/units.html#MDAnalysis.units.constants" title="(in MDAnalysis v2.10.0)"><code class="xref py py-data docutils literal notranslate"><span class="pre">MDAnalysis.units.constants</span></code></a>). The excess
+precision in the table is due to the use of the inverse of Avogadro’s constant
+and listing all available digits of the numerical calculation.</p>
 <section id="unit-conversion">
 <h2>Unit conversion<a class="headerlink" href="#unit-conversion" title="Link to this heading"></a></h2>
-<p>Quantities can be converted from units with <a class="reference external" href="https://docs.mdanalysis.org/2.9.0/documentation_pages/units.html#MDAnalysis.units.convert" title="(in MDAnalysis v2.9.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">convert()</span></code></a>.
-<a class="reference external" href="https://docs.mdanalysis.org/2.9.0/documentation_pages/units.html#MDAnalysis.units.convert" title="(in MDAnalysis v2.9.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">convert()</span></code></a> simply multiplies the initial quantity with a
+<p>Quantities can be converted from units with <a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/units.html#MDAnalysis.units.convert" title="(in MDAnalysis v2.10.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">convert()</span></code></a>.
+<a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/units.html#MDAnalysis.units.convert" title="(in MDAnalysis v2.10.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">convert()</span></code></a> simply multiplies the initial quantity with a
 precomputed conversion factor, as obtained from
-<a class="reference external" href="https://docs.mdanalysis.org/2.9.0/documentation_pages/units.html#MDAnalysis.units.get_conversion_factor" title="(in MDAnalysis v2.9.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_conversion_factor()</span></code></a>.</p>
-<p>The computed conversion factors for each quantity type are stored in <a class="reference external" href="https://docs.mdanalysis.org/2.9.0/documentation_pages/units.html#module-MDAnalysis.units" title="(in MDAnalysis v2.9.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">MDAnalysis.units</span></code></a> and shown below.</p>
+<a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/units.html#MDAnalysis.units.get_conversion_factor" title="(in MDAnalysis v2.10.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_conversion_factor()</span></code></a>.</p>
+<p>The computed conversion factors for each quantity type are stored in <a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/units.html#module-MDAnalysis.units" title="(in MDAnalysis v2.10.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">MDAnalysis.units</span></code></a> and shown below.</p>
 </section>
 <section id="constants">
 <h2>Constants<a class="headerlink" href="#constants" title="Link to this heading"></a></h2>
@@ -453,34 +459,46 @@ precomputed conversion factor, as obtained from
 <td><p>0.0488882</p></td>
 </tr>
 <tr class="row-odd"><td><p>A/fs</p></td>
-<td><p>1000</p></td>
+<td><p>0.001</p></td>
 </tr>
 <tr class="row-even"><td><p>A/ms</p></td>
-<td><p>1e-09</p></td>
+<td><p>1e+09</p></td>
 </tr>
-<tr class="row-odd"><td><p>A/ps</p></td>
+<tr class="row-odd"><td><p>A/ns</p></td>
+<td><p>1000</p></td>
+</tr>
+<tr class="row-even"><td><p>A/ps</p></td>
 <td><p>1</p></td>
 </tr>
-<tr class="row-even"><td><p>A/us</p></td>
-<td><p>1e-06</p></td>
+<tr class="row-odd"><td><p>A/us</p></td>
+<td><p>1e+06</p></td>
+</tr>
+<tr class="row-even"><td><p>A/μs</p></td>
+<td><p>1e+06</p></td>
 </tr>
 <tr class="row-odd"><td><p>Angstrom/AKMA</p></td>
 <td><p>0.0488882</p></td>
 </tr>
 <tr class="row-even"><td><p>Angstrom/femtosecond</p></td>
-<td><p>1000</p></td>
+<td><p>0.001</p></td>
 </tr>
 <tr class="row-odd"><td><p>Angstrom/fs</p></td>
-<td><p>1000</p></td>
+<td><p>0.001</p></td>
 </tr>
 <tr class="row-even"><td><p>Angstrom/microsecond</p></td>
-<td><p>1e-06</p></td>
+<td><p>1e+06</p></td>
 </tr>
 <tr class="row-odd"><td><p>Angstrom/millisecond</p></td>
-<td><p>1e-09</p></td>
+<td><p>1e+09</p></td>
 </tr>
 <tr class="row-even"><td><p>Angstrom/ms</p></td>
-<td><p>1e-09</p></td>
+<td><p>1e+09</p></td>
+</tr>
+<tr class="row-odd"><td><p>Angstrom/nanosecond</p></td>
+<td><p>1000</p></td>
+</tr>
+<tr class="row-even"><td><p>Angstrom/ns</p></td>
+<td><p>1000</p></td>
 </tr>
 <tr class="row-odd"><td><p>Angstrom/picosecond</p></td>
 <td><p>1</p></td>
@@ -489,55 +507,70 @@ precomputed conversion factor, as obtained from
 <td><p>1</p></td>
 </tr>
 <tr class="row-odd"><td><p>Angstrom/us</p></td>
-<td><p>1e-06</p></td>
+<td><p>1e+06</p></td>
 </tr>
 <tr class="row-even"><td><p>Angstrom/μs</p></td>
-<td><p>1e-06</p></td>
+<td><p>1e+06</p></td>
 </tr>
 <tr class="row-odd"><td><p>angstrom/femtosecond</p></td>
-<td><p>1000</p></td>
+<td><p>0.001</p></td>
 </tr>
 <tr class="row-even"><td><p>angstrom/fs</p></td>
-<td><p>1000</p></td>
+<td><p>0.001</p></td>
 </tr>
 <tr class="row-odd"><td><p>angstrom/microsecond</p></td>
-<td><p>1e-06</p></td>
+<td><p>1e+06</p></td>
 </tr>
 <tr class="row-even"><td><p>angstrom/millisecond</p></td>
-<td><p>1e-09</p></td>
+<td><p>1e+09</p></td>
 </tr>
 <tr class="row-odd"><td><p>angstrom/ms</p></td>
-<td><p>1e-09</p></td>
+<td><p>1e+09</p></td>
 </tr>
-<tr class="row-even"><td><p>angstrom/picosecond</p></td>
+<tr class="row-even"><td><p>angstrom/nanosecond</p></td>
+<td><p>1000</p></td>
+</tr>
+<tr class="row-odd"><td><p>angstrom/picosecond</p></td>
 <td><p>1</p></td>
 </tr>
-<tr class="row-odd"><td><p>angstrom/us</p></td>
-<td><p>1e-06</p></td>
+<tr class="row-even"><td><p>angstrom/us</p></td>
+<td><p>1e+06</p></td>
 </tr>
-<tr class="row-even"><td><p>angstrom/μs</p></td>
-<td><p>1e-06</p></td>
+<tr class="row-odd"><td><p>angstrom/μs</p></td>
+<td><p>1e+06</p></td>
 </tr>
-<tr class="row-odd"><td><p>m/s</p></td>
+<tr class="row-even"><td><p>m/s</p></td>
 <td><p>100</p></td>
 </tr>
-<tr class="row-even"><td><p>nanometer/picosecond</p></td>
+<tr class="row-odd"><td><p>nanometer/picosecond</p></td>
 <td><p>0.1</p></td>
 </tr>
-<tr class="row-odd"><td><p>nanometer/ps</p></td>
+<tr class="row-even"><td><p>nanometer/ps</p></td>
 <td><p>0.1</p></td>
 </tr>
-<tr class="row-even"><td><p>nm/ns</p></td>
+<tr class="row-odd"><td><p>nm/ns</p></td>
 <td><p>100</p></td>
 </tr>
-<tr class="row-odd"><td><p>nm/ps</p></td>
+<tr class="row-even"><td><p>nm/ps</p></td>
 <td><p>0.1</p></td>
 </tr>
-<tr class="row-even"><td><p>pm/ps</p></td>
+<tr class="row-odd"><td><p>pm/ps</p></td>
 <td><p>100</p></td>
+</tr>
+<tr class="row-even"><td><p>Å/fs</p></td>
+<td><p>0.001</p></td>
+</tr>
+<tr class="row-odd"><td><p>Å/ms</p></td>
+<td><p>1e+09</p></td>
+</tr>
+<tr class="row-even"><td><p>Å/ns</p></td>
+<td><p>1000</p></td>
 </tr>
 <tr class="row-odd"><td><p>Å/ps</p></td>
 <td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>Å/μs</p></td>
+<td><p>1e+06</p></td>
 </tr>
 </tbody>
 </table>
@@ -621,7 +654,7 @@ precomputed conversion factor, as obtained from
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2019-2025, Lily Wang, Irfan Alibay, Patricio Barletta, Cédric Bouysset, Rubén Chaves, Jan Domanski, Bjarne Feddersen, Mike Henry, Florent Langenfeld, Hugo MacDermott-Opeskin, Micaela Matta, Rocco Meli, Mahfuza Humayra Mohona, Paul Smith, Mieczyslaw Torchala, Mark Verma, Yuxuan Zhuang, Richard J. Gowers, and Oliver Beckstein..</p>
+    <p>&#169; Copyright 2019-2026, Lily Wang, Irfan Alibay, Patricio Barletta, Cédric Bouysset, Rubén Chaves, Jan Domanski, Bjarne Feddersen, Mike Henry, Florent Langenfeld, Hugo MacDermott-Opeskin, Micaela Matta, Rocco Meli, Mahfuza Humayra Mohona, Francesco Siciliani, Paul Smith, Mieczyslaw Torchala, Mark Verma, Yu-Yuan (Stuart) Yang, Yuxuan Zhuang, Richard J. Gowers, and Oliver Beckstein..</p>
   </div>
 
   
