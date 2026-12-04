@@ -1,5 +1,5 @@
 [workspace]
-authors = ["MDAnalysis Developers <jpkrowe@hotmail.co.uk>"]
+authors = ["MDAnalysis Development Team <mdanalysis@numfocus.org>"]
 channels = ['conda-forge']
 name = "mda-user-guide"
 platforms = [
