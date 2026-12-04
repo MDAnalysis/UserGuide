@@ -6,6 +6,7 @@ platforms = [
   'osx-arm64',
   'linux-64',
 ]
+requires-pixi = ">=0.84.2"
 version = "0.1.0"
 
 [tasks]
