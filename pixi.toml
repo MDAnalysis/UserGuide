@@ -7,9 +7,7 @@ platforms = [
   'linux-64',
 ]
 requires-pixi = ">=0.84.2"
-version = "0.1.0"
 
-[tasks]
 
 [dependencies]
 # mdanalysis dependencies
@@ -53,10 +51,6 @@ moviepy = "*"
 pytest = "*"
 python = "3.12.*"
 pip = "*"
-
-# HOLE program used by mdahole2 in the hole2 example notebook;
-# only packaged for Linux, so not available on osx-arm64
-[target.linux-64.dependencies]
 hole2 = "*"
 
 [pypi-dependencies]
