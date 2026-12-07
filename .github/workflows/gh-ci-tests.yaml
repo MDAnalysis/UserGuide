@@ -34,8 +34,6 @@ jobs:
         with:
           pixi-version: v0.84.2
           run-install: ${{ github.event_name != 'schedule' }}
-          cache: ${{ github.event_name != 'schedule' }}
-          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'develop' }}
           environments: ${{ github.event_name != 'schedule' && 'default' || '' }}
 
       - name: update lock file

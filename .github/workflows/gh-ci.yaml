@@ -46,8 +46,6 @@ jobs:
         # for scheduled runs we update the lock file below,
         # so we do not install the cached environment
         run-install: ${{ github.event_name != 'schedule' }}
-        cache: ${{ github.event_name != 'schedule' }}
-        cache-write: ${{ github.event_name == 'push' && github.ref_name == 'develop' }}
         environments: ${{ github.event_name != 'schedule' && env.PIXI_ENV || '' }}
 
     - name: update lock file
