@@ -84,7 +84,7 @@ Add these IMD settings to your ``.mdp`` file:
     IMD-version      = 3        ; Use IMDv3 protocol (2/3)
     IMD-group        = System   ; Atom group to stream (System = all atoms)
     IMD-nst          = 100      ; Send data every 100 steps
-    
+
     ; Data streams - specify what to send
     IMD-time         = Yes       ; Stream timing information (Yes/No)
     IMD-energies     = Yes       ; Stream energy data (Yes/No)
@@ -92,7 +92,7 @@ Add these IMD settings to your ``.mdp`` file:
     IMD-coords       = Yes       ; Stream coordinates (Yes/No)
     IMD-vels         = Yes       ; Stream velocities (Yes/No)
     IMD-forces       = Yes       ; Stream forces (Yes/No)
-    
+
     ; Coordinate processing
     IMD-unwrap       = Yes       ; Unwrap coordinates across PBC (Yes/No)
 
@@ -111,11 +111,11 @@ Use the IMD fix in your input script:
 
     # Complete IMD configuration
     fix imd all imd 8889 trate 100 version 3 unwrap yes time yes box yes coordinates yes velocities yes forces yes
-    
+
     # Parameters explained:
     # 8889: Network port for connection
     # trate 100: Send data every 100 timesteps (transmission rate)
-    # version 3: Use IMDv3 protocol (2/3) 
+    # version 3: Use IMDv3 protocol (2/3)
     # unwrap yes: Unwrap coordinates across PBC (yes/no)
     # time yes: Send timing information (yes/no)
     # box yes: Send box dimensions (for PBC analysis) (yes/no)
@@ -139,7 +139,7 @@ Add these IMD settings to your configuration file:
     IMDport 8889            ; Network port for connection
     IMDwait on              ; Wait for client connection before starting (on/off)
     IMDfreq 100             ; Send data every 100 steps (transmission rate)
-    
+
     # Data streams - specify what to send
     IMDsendTime yes         ; Send timing information (yes/no)
     IMDsendEnergies yes     ; Send energy information (yes/no)
@@ -147,7 +147,7 @@ Add these IMD settings to your configuration file:
     IMDsendPositions yes    ; Send coordinates (yes/no)
     IMDsendVelocities yes   ; Send velocity data (yes/no)
     IMDsendForces yes       ; Send force data (yes/no)
-    
+
     # Coordinate processing
     IMDwrapPositions no    ; Don't wrap (i.e unwrap) coordinates into simulation box (yes/no)
 
@@ -164,21 +164,21 @@ Once your simulation is running with IMD enabled:
 .. code-block:: python
 
    import MDAnalysis as mda
-   
+
    # Connect to the simulation
    u = mda.Universe("topol.tpr", "imd://localhost:8889", buffer_size=10*1024*1024)
 
    # Select atoms for analysis
    selected_atoms = u.select_atoms("protein and name CA")
-   
+
    # Streaming analysis loop
    for ts in u.trajectory:
        print(f"Time: {ts.time:.2f} ps, Step: {ts.data.get('step', 'N/A')}")
-       
+
        # Your analysis code here
        center_of_mass = selected_atoms.center_of_mass()
        print(f"Protein COM: {center_of_mass}")
-       
+
        # Optional: break on some condition
        if ts.time > 1000:  # Stop after 1000 ps
            break
@@ -195,31 +195,31 @@ Monitor simulation health in real-time:
    import MDAnalysis as mda
    from MDAnalysis.lib.distances import calc_bonds
    import numpy as np
-   
+
    # Connect to simulation streaming positions, box dimensions, and energies
    u = mda.Universe("system.tpr", "imd://localhost:8889")
-   
+
    previous_positions = None
-   
+
    for ts in u.trajectory:
        current_positions = u.atoms.positions.copy()
-       
+
        # Check for simulation artifacts using PBC-aware distance calculation
        if previous_positions is not None:
            # Create atom pairs for displacement calculation
            atom_pairs = np.column_stack([np.arange(len(u.atoms)), np.arange(len(u.atoms))])
-           
+
            # Use PBC-aware distance calculation
-           displacements = calc_bonds(previous_positions, current_positions, 
+           displacements = calc_bonds(previous_positions, current_positions,
                                     atom_pairs, box=ts.dimensions)
            max_displacement = np.max(displacements)
-           
+
            if max_displacement > 10.0:  # Atoms moved > 10 Å in one step
                print(f"WARNING: Large displacement detected at {ts.time} ps: {max_displacement:.2f} Å")
-       
+
        # Monitor energies
        print(f"Potential energy: {ts.data['potential']:.2f}")
-       
+
        previous_positions = current_positions
 
 Advanced Features
@@ -245,17 +245,17 @@ Always ensure proper cleanup, especially in interactive environments like Jupyte
 .. code-block:: python
 
    import MDAnalysis as mda
-   
+
    u = None
    error = None
-   
+
    try:
        u = mda.Universe("topol.tpr", "imd://localhost:8889")
-       
+
        for ts in u.trajectory:
            # Your analysis here
            pass
-           
+
    except Exception as e:
        # Log error but don't re-raise yet
        error = e
@@ -265,7 +265,7 @@ Always ensure proper cleanup, especially in interactive environments like Jupyte
        # Always close the connection first
        if u is not None:
            u.trajectory.close()
-   
+
    # Re-raise after cleanup is done
    if error:
        raise error
@@ -283,7 +283,7 @@ The IMDReader provides access to additional simulation data through ``ts.data``:
 
    for ts in u.trajectory:
        print(f"Step {ts.data.get('step')}: dt={ts.data.get('dt')} ps")
-       
+
        # Energy terms available only when IMD-streaming from NAMD and GROMACS only
        for key, value in ts.data.items():
            if key not in ['dt', 'step']:
@@ -310,7 +310,7 @@ Compatible Analysis
 * **Accumulative analyses**: Building results incrementally across frames using :class:`~MDAnalysis.analysis.base.AnalysisBase` patterns, for example:
 
   - :class:`~MDAnalysis.analysis.rdf.InterRDF` - Frame-by-frame radial distribution function calculations
-  - :class:`~MDAnalysis.analysis.dihedrals.Dihedral` - Dihedral angle accumulation for conformational analysis  
+  - :class:`~MDAnalysis.analysis.dihedrals.Dihedral` - Dihedral angle accumulation for conformational analysis
   - :class:`~MDAnalysis.analysis.lineardensity.LinearDensity` - Density profile building over streaming frames
 .. note::
     Passing any backend other than ``backend="serial"`` to these analysis classes will cause them to fail since streams are single-pass and forward-only.
@@ -318,7 +318,7 @@ Compatible Analysis
 
 * **Multi-pass analyses**: Methods requiring multiple trajectory passes, for example:
 
-  - :class:`~MDAnalysis.analysis.rms.RMSD` - Needs reference structure alignment across all frames / entire trajectory  
+  - :class:`~MDAnalysis.analysis.rms.RMSD` - Needs reference structure alignment across all frames / entire trajectory
   - :class:`~MDAnalysis.analysis.pca.PCA` - Principal component analysis requires full trajectory
 
 * **Global trajectory methods**: Analyses needing simultaneous access to all frames, for example:
@@ -331,18 +331,18 @@ Compatible Analysis
 .. code-block:: python
 
    from MDAnalysis.analysis import distances, contacts
-   
+
    u = mda.Universe("system.tpr", "imd://localhost:8889")
-   
+
    # Select atoms once outside the loop (best practice for performance)
    protein = u.select_atoms("protein")
    selection1 = u.select_atoms("resid 1-10")
    selection2 = u.select_atoms("resid 50-60")
-   
+
    for ts in u.trajectory:
        # Distance calculations work normally
        rg = protein.radius_of_gyration()
-       
+
        # Contact analysis
        dist_array = distances.distance_array(selection1.positions, selection2.positions)
 
@@ -393,7 +393,7 @@ Practical Considerations
 
 .. code-block:: python
 
-   # This will NOT work - backwards iteration  
+   # This will NOT work - backwards iteration
    for ts in u.trajectory[::-1]:  # ValueError
        pass
 
@@ -412,7 +412,7 @@ Practical Considerations
    # This will NOT work - restarting iteration
    for ts in u.trajectory:
        break
-   for ts in u.trajectory:  
+   for ts in u.trajectory:
    # Won't start from beginning but rather continue from where it left off
        pass
 
