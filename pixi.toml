@@ -52,8 +52,6 @@ pytest = "*"
 python = "3.12.*"
 pip = "*"
 hole2 = "*"
-
-[pypi-dependencies]
 # extensions
 sphinx-sitemap = "*"
 # used for notebook testing
@@ -63,9 +61,11 @@ pre-commit = "*"
 # doc generation dependency
 pygithub = "*"
 # mdanalysis test data
-mdanalysisdata = { git = "https://github.com/MDAnalysis/MDAnalysisData", rev = "master" }
+mdanalysisdata = "*"
 syrupy = "*" # snapshot tests
-# mdakits
+
+[pypi-dependencies]
+# mdakits - these have to remain as pypi dependencies due to requiring mdanalysis
 pathsimanalysis = "*"
 mdahole2 = "*"
 waterdynamics = "*"
