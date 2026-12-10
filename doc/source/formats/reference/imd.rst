@@ -12,13 +12,13 @@ IMD (Data streamed via Interactive Molecular Dynamics protocol v3)
 IMD is particularly useful for long-running simulations, adaptive sampling workflows, real-time quality control, and storage-constrained environments where immediate analysis is needed without writing large trajectory files. More details are provided below.
 
 .. note::
-   MDAnalysis currently only supports **IMDv3 only**, which uses the IMDv3 protocol to provide continuous, gap-free streaming. IMDv2, while widely available, was designed primarily for visualization and lacks information such as unit cell dimensions, current time of the simulation frame, and only transmits positions, not velocities or forces.
+   MDAnalysis currently supports **IMDv3 only**, which uses the IMDv3 protocol to provide continuous, gap-free streaming. IMDv2, while widely available, was designed primarily for visualization and lacks information such as unit cell dimensions, current time of the simulation frame, and only transmits positions, not velocities or forces.
 
 .. SeeAlso::
-   `mdadash`_ is a tool for analyzing and visualizing MD data in real-time, using IMDv3 streaming.
+   `mdadash`_ is a browser-based real-time dashboard for monitoring, tracking and analyzing running MD simulations, using IMDv3 streaming.
 
 
-What is Streaming?
+What is streaming?
 ==================
 
 Streaming involves sending and processing data in real-time as it is generated, rather than storing it for later analysis. In molecular dynamics, this means transmitting simulation data to a client on-the-fly while the simulation is running, without writing large trajectory files to disk. The simulation engine acts as a data producer, while the analysis client serves as a receiver that receives this data in real-time.
@@ -47,7 +47,7 @@ IMDReader in MDAnalysis
 
 MDAnalysis's :class:`~MDAnalysis.coordinates.IMD.IMDReader` supports the IMDv3 protocol and provides a convenient interface for reading streaming data. It uses the `imdclient`_ package which acts as a client/receiver, gathering data from TCP/IP sockets and making it available through MDAnalysis' familiar Universe interface.
 
-When to Use Streaming?
+When to use streaming?
 ======================
 
 Streaming analysis is particularly valuable for:
@@ -67,15 +67,24 @@ Streaming analysis is particularly valuable for:
 See :footcite:p:`imdclient:2026` for more details and examples.
 
 
-Installation and Setup
+Installation and setup
 ======================
 
-The IMDReader requires the ``imdclient`` package, which is an optional dependency that must be installed separately from MDAnalysis using either ``pip`` or ``mamba/conda``. For detailed installation instructions, see the `imdclient installation guide`_.
+You will need an IMDv3-compatible MD engine (the producer) and MDAnalysis with IMDv3 streaming support (the client) to connect to the MD engine.
+
+
+MDAnalysis with IMDv3 streaming support
+---------------------------------------
+
+Install *MDAnalysis* with IMDv3 streaming support (≥2.10.0) and *imdclient* (≥0.2.2) using ``pip`` or ``mamba/conda``.
+
+*imdclient* is is an optional dependency that must be installed separately from MDAnalysis. For detailed installation instructions, see the `imdclient installation guide`_.
 
 .. note::
-   MDAnalysis requires ``imdclient >= 0.2.2`` for its current implementation.
+   MDAnalysis requires ``imdclient >= 0.2.2`` for its current IMDv3 streamingimplementation.
 
-MD Engine Configuration
+
+MD engine configuration
 -----------------------
 
 To enable IMDv3 streaming, you need to configure your simulation engine with the appropriate IMD settings. The key parameters are:
@@ -167,10 +176,10 @@ Add these IMD settings to your configuration file:
 
 Run your NAMD simulation as usual.
 
-Basic Usage
+Basic usage
 ===========
 
-Connecting to a Running Simulation
+Connecting to a running simulation
 -----------------------------------
 
 Once your simulation is running with IMD enabled:
@@ -208,7 +217,7 @@ If you want to stop the analysis after a certain time, you can use the ``break``
        center_of_mass = selected_atoms.center_of_mass()
        print(f"Protein COM: {center_of_mass}")
 
-Real-time Quality Control
+Real-time quality control
 -------------------------
 
 Monitor simulation health in real-time:
@@ -229,12 +238,7 @@ Monitor simulation health in real-time:
 
        # Check for simulation artifacts using PBC-aware distance calculation
        if previous_positions is not None:
-           # Create atom pairs for displacement calculation
-           atom_pairs = np.column_stack([np.arange(len(u.atoms)), np.arange(len(u.atoms))])
-
-           # Use PBC-aware distance calculation
-           displacements = calc_bonds(previous_positions, current_positions,
-                                    atom_pairs, box=ts.dimensions)
+           displacements = calc_bonds(previous_positions, current_positions, box=ts.dimensions)
            max_displacement = np.max(displacements)
 
            if max_displacement > 10.0:  # Atoms moved > 10 Å in one step
@@ -245,12 +249,12 @@ Monitor simulation health in real-time:
 
        previous_positions = current_positions
 
-Advanced Features
+Advanced features
 =================
 
 .. _buffer-management:
 
-Buffer Management
+Buffer management
 -----------------
 
 The ``buffer_size`` parameter (specified in bytes) controls how much data imdclient can temporarily store while managing speed differences between simulation and analysis. For compute-intensive analysis, increase the buffer size to reduce communication overhead:
@@ -262,7 +266,7 @@ The ``buffer_size`` parameter (specified in bytes) controls how much data imdcli
 
 For further information about buffer behavior and usage, see :class:`imdclient.IMDClient.IMDFrameBuffer` and :class:`imdclient.IMDClient.IMDFrame`.
 
-Connection Management
+Connection management
 ---------------------
 
 Always ensure proper cleanup, especially in interactive environments like Jupyter notebooks and other interactive environments:
@@ -314,13 +318,13 @@ The IMDReader provides access to additional simulation data through ``ts.data``:
            if key not in ['dt', 'step']:
                print(f"  {key}: {value}")
 
-Integration with MDAnalysis Tools
+Integration with MDAnalysis tools
 =================================
 
 Most MDAnalysis analysis functions and classes work with streaming data, but some limitations apply:
 
-Compatible Analysis
--------------------
+Compatible analysis functions and classes
+-----------------------------------------
 
 **What works with streaming:**
 
@@ -376,12 +380,12 @@ Compatible Analysis
 
 .. _limitations:
 
-Important Limitations
+Important limitations
 =====================
 
 Streaming analysis has fundamental constraints due to its real-time nature:
 
-Data Access Limitations
+Data access limitations
 ------------------------
 
 * **No random access**: Cannot jump to arbitrary frames or seek backwards
@@ -396,7 +400,7 @@ Data Access Limitations
 
 .. _analysis-constraints:
 
-Analysis Constraints
+Analysis constraints
 --------------------
 
 * **No timeseries methods**: Cannot use ``trajectory.timeseries()``
@@ -405,7 +409,7 @@ Analysis Constraints
 * **Single client**: Only one reader per IMD stream (engine-dependent)
 
 
-Practical Considerations
+Practical considerations
 -------------------------
 
 **Forward iteration works correctly:**
@@ -415,6 +419,27 @@ Practical Considerations
    # This WILL work - forward iteration
    for ts in u.trajectory:
        analysis_data.append(calculate_something(ts))
+
+**Forward iteration with positive step size works correctly:**
+
+.. code-block:: python
+
+   # This WILL work - forward iteration with data every 10th frame
+   for ts in u.trajectory[::10]:
+       analysis_data.append(calculate_something(ts))
+
+**Forward iteration using `next()` works correctly:**
+
+.. code-block:: python
+
+   # This WILL work - forward iteration using `next()`
+   for i in range(5):
+       ts = u.trajectory.next()
+       analysis_data.append(calculate_something(ts))
+
+.. tip::
+   The approach with ``next()`` is quite flexible. It does *not* close the stream, unlike any of the approaches that directly iterate over the ``trajectory`` object.
+
 
 **Random frame access will fail:**
 
@@ -439,7 +464,7 @@ Practical Considerations
    for ts in u.trajectory[:10]:  # ValueError
        pass
 
-However, you can set the end frame manually:
+However, you can break at a specific frame manually and effectively set the end frame:
 
 .. code-block:: python
 
@@ -448,15 +473,26 @@ However, you can set the end frame manually:
            break
         pass
 
-**Restarting iteration will not work as expected:**
+This approach also works if you want to break at a specific time, not just a frame:
 
 .. code-block:: python
 
-   # This will NOT work - restarting iteration
+   for ts in u.trajectory:
+       if ts.time >= 1000:   # Stop after 1000 ps
+           break
+       pass
+
+**Restarting iteration after `break` will not work as expected:**
+
+.. code-block:: python
+
+   # Start iteration and break (here: after first frame)
    for ts in u.trajectory:
        break
+
+   # Will NOT work and raise 'RuntimeError: IMDReader: Cannot reopen stream'
+   # You must recreate the Universe object to restart trajectory iteration
    for ts in u.trajectory:
-   # Won't start from beginning but rather continue from where it left off
        pass
 
 See Also
