@@ -7,7 +7,7 @@ IMD (Data streamed via Interactive Molecular Dynamics protocol v3)
 
 .. include:: classes/IMD.txt
 
-**Interactive Molecular Dynamics (IMD)** is a data streaming protocol that enables transfer of live simulation data (like coordinates, energies, forces) from molecular dynamics engines to receiving clients while the simulation is running; the protocol was originally invented for real-time visualization and manipulation of running simulations :footcite:p:`IMDv1:2001,IMDv2`. The IMDv3 protocol, which is the current version, was introduced in 2026 by :footcite:p:`imdclient:2026` in order to fix shortcomings of the IMDv2 protocol to make it suitable for full-feature trajectory analysis. The :class:`~MDAnalysis.coordinates.IMD.IMDReader` is a reader class for accessing IMD live-streamed data by connecting to a live TCP/IP connection.
+**Interactive Molecular Dynamics (IMD)** is a data streaming protocol that enables transfer of live simulation data (like coordinates, energies, forces) from molecular dynamics engines to receiving clients while the simulation is running; the protocol was originally invented for real-time visualization and manipulation of running simulations :footcite:p:`IMDv1:2001,IMDv2`. The IMDv3 protocol, which is the current version, was introduced in 2026 by Thirumalaiswamy et al. :footcite:p:`imdclient:2026` in order to fix shortcomings of the IMDv2 protocol to make it suitable for full-feature trajectory analysis. The :class:`~MDAnalysis.coordinates.IMD.IMDReader` is a reader class for accessing IMD live-streamed data by connecting to a live TCP/IP connection.
 
 IMD is particularly useful for long-running simulations, adaptive sampling workflows, real-time quality control, and storage-constrained environments where immediate analysis is needed without writing large trajectory files. More details are provided below.
 
@@ -27,12 +27,12 @@ Interactive Molecular Dynamics (IMD)
 
 Interactive Molecular Dynamics (IMD) is a specific implementation of streaming for molecular dynamics simulations :footcite:p:`IMDv1:2001,IMDv2`. IMD establishes a TCP/IP socket connection between the simulation engine and receiving client, enabling real-time transmission of simulation data while the simulation is running. It uses a custom protocol that governs the format and type of simulation data that is exchanged.
 
-The previous implementation, IMDv2, was primarily designed for visualization purposes and was built to connect to the `VMD <https://www.ks.uiuc.edu/Research/vmd/>`_ molecular visualization program. It enabled the transmission of coordinates and energies to VMD for real-time visualization of running simulations. The `IMDv3 implementation <https://imdclient.readthedocs.io/en/latest/protocol_v3.html>`_, however, is designed for more general streaming applications beyond visualization, enabling the transfer of positions, velocities, forces, energies, and timing information :footcite:p:`imdclient:2026`.
+The previous implementation, IMDv2, was primarily designed for visualization purposes and was built to connect to the `VMD`_ molecular visualization program. It enabled the transmission of coordinates and energies to VMD for real-time visualization of running simulations. The `IMDv3 implementation`_, however, is designed for more general streaming applications beyond visualization, enabling the transfer of positions, velocities, forces, energies, and timing information :footcite:p:`imdclient:2026`.
 
 IMDv3 in MD Engines
 ^^^^^^^^^^^^^^^^^^^^
 
-For up-to-date information on the MD engines that support IMDv3, see `imdclient's documentation on using MD engines with IMDv3 <https://imdclient.readthedocs.io/en/latest/usage.html#configuring-the-simulation-engine-for-imdv3>`_. Currently supported engines include:
+For up-to-date information on the MD engines that support IMDv3, see `imdclient's documentation on using MD engines with IMDv3`_. Currently supported engines include:
 
 - GROMACS (only in a fork of GROMACS 2025; needs to be compiled from source)
 - LAMMPS (official support since patch_4Feb2025)
@@ -69,7 +69,7 @@ See :footcite:p:`imdclient:2026` for more details and examples.
 Installation and Setup
 ======================
 
-The IMDReader requires the ``imdclient`` package, which is an optional dependency that must be installed separately from MDAnalysis using either ``pip`` or ``mamba/conda``. For detailed installation instructions, see the `imdclient installation guide <https://imdclient.readthedocs.io/en/stable/getting_started.html#installation>`_.
+The IMDReader requires the ``imdclient`` package, which is an optional dependency that must be installed separately from MDAnalysis using either ``pip`` or ``mamba/conda``. For detailed installation instructions, see the `imdclient installation guide`_.
 
 .. note::
    MDAnalysis requires ``imdclient >= 0.2.2`` for its current implementation.
@@ -84,7 +84,7 @@ To enable IMDv3 streaming, you need to configure your simulation engine with the
 * **Data transfer rate**: How frequently data is sent (e.g., every 100 steps)
 * **Data types**: Which simulation data to stream (coordinates, energies, velocities, etc.)
 
-Below are minimal example configurations for each supported engine. For comprehensive setup instructions and advanced configuration options, see the `imdclient simulation engine documentation <https://imdclient.readthedocs.io/en/latest/usage.html>`_.
+Below are minimal example configurations for each supported engine. For comprehensive setup instructions and advanced configuration options, see the `imdclient simulation engine documentation`_.
 
 GROMACS
 ^^^^^^^
@@ -193,7 +193,7 @@ Once your simulation is running with IMD enabled:
        print(f"Protein COM: {center_of_mass}")
 
 
-The ``buffer_size`` parameter (10 MB = 10*1024*1024 bytes in this example) controls the buffer used by `imdclient <https://imdclient.readthedocs.io/>`_ to temporarily store data received from the socket. This buffer accounts for speed differences between the producer (simulation engine) and receiver (analysis code), preventing data loss when analysis is slower than data transmission. A larger buffer is more suitable for systems with many atoms or high transmission frequencies. For more details on buffer management and optimization, see the `imdclient documentation <https://imdclient.readthedocs.io/>`_.
+The ``buffer_size`` parameter (10 MB = 10*1024*1024 bytes in this example) controls the buffer used by `imdclient`_ to temporarily store data received from the socket. This buffer accounts for speed differences between the producer (simulation engine) and receiver (analysis code), preventing data loss when analysis is slower than data transmission. A larger buffer is more suitable for systems with many atoms or high transmission frequencies. For more details on buffer management and optimization, see the `imdclient documentation`_.
 
 If you want to stop the analysis after a certain time, you can use the ``break`` statement:
 
@@ -259,7 +259,7 @@ The ``buffer_size`` parameter (specified in bytes) controls how much data imdcli
    # Larger buffer for demanding scenarios (50 MB = 50*1024*1024 bytes)
    u = mda.Universe("topol.tpr", "imd://localhost:8889", buffer_size=50*1024*1024)
 
-For detailed information about buffer behavior and usage, see the `imdclient buffer management documentation <https://imdclient.readthedocs.io/>`_.
+For detailed information about buffer behavior and usage, see the `imdclient buffer management documentation`_.
 
 Connection Management
 ---------------------
@@ -385,7 +385,7 @@ Data Access Limitations
 * **No independent copies**: Cannot create multiple reader instances for the same stream
 
 .. note::
-   Multiple client connections to the same IMD port may be possible with some MD engines. For details on engine-specific behavior, see the `imdclient documentation <https://imdclient.readthedocs.io/>`_.
+   Multiple client connections to the same IMD port may be possible with some MD engines. For details on engine-specific behavior, see the `imdclient documentation`_.
 
 Analysis Constraints
 ^^^^^^^^^^^^^^^^^^^^
@@ -454,8 +454,8 @@ See Also
 
 * :class:`~MDAnalysis.coordinates.IMD.IMDReader` - Technical API documentation
 * :class:`~MDAnalysis.coordinates.base.StreamReaderBase` - Base class for streaming readers
-* `imdclient documentation <https://imdclient.readthedocs.io/>`_ - Complete imdclient package documentation
-* `IMDv3 protocol specification <https://imdclient.readthedocs.io/en/latest/protocol_v3.html>`_ - Technical protocol details
+* `imdclient documentation`_ - Complete imdclient package documentation
+* `IMDv3 protocol specification`_ - Technical protocol details
 
 References
 ==========
@@ -464,4 +464,12 @@ References
 
 
 .. _imdclient: https://imdclient.readthedocs.io/
+.. _`imdclient documentation`: https://imdclient.readthedocs.io/
+.. _`imdclient buffer management documentation`: https://imdclient.readthedocs.io/
+.. _`imdclient installation guide`: https://imdclient.readthedocs.io/en/stable/getting_started.html#installation
+.. _`imdclient simulation engine documentation`: https://imdclient.readthedocs.io/en/latest/usage.html
+.. _`imdclient's documentation on using MD engines with IMDv3`: https://imdclient.readthedocs.io/en/latest/usage.html#configuring-the-simulation-engine-for-imdv3
+.. _`IMDv3 implementation`: https://imdclient.readthedocs.io/en/latest/protocol_v3.html
+.. _`IMDv3 protocol specification`: https://imdclient.readthedocs.io/en/latest/protocol_v3.html
 .. _mdadash: https://mdadash.readthedocs.io/
+.. _VMD: https://www.ks.uiuc.edu/Research/vmd/
