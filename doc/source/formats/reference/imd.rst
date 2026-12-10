@@ -338,7 +338,7 @@ Compatible Analysis
   - :class:`~MDAnalysis.analysis.dihedrals.Dihedral` - Dihedral angle accumulation for conformational analysis
   - :class:`~MDAnalysis.analysis.lineardensity.LinearDensity` - Density profile building over streaming frames
 
-.. imortant::
+.. important::
     Passing any *backend* other than ``backend="serial"`` to these analysis classes will cause them to fail since streams are single-pass and forward-only.
 
 
