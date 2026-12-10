@@ -17,6 +17,7 @@ IMD is particularly useful for long-running simulations, adaptive sampling workf
 .. SeeAlso::
    `mdadash`_ is a tool for analyzing and visualizing MD data in real-time, using IMDv3 streaming.
 
+
 What is Streaming?
 ==================
 
@@ -30,19 +31,19 @@ Interactive Molecular Dynamics (IMD) is a specific implementation of streaming f
 The previous implementation, IMDv2, was primarily designed for visualization purposes and was built to connect to the `VMD`_ molecular visualization program. It enabled the transmission of coordinates and energies to VMD for real-time visualization of running simulations. The `IMDv3 implementation`_, however, is designed for more general streaming applications beyond visualization, enabling the transfer of positions, velocities, forces, energies, and timing information :footcite:p:`imdclient:2026`.
 
 IMDv3 in MD Engines
-^^^^^^^^^^^^^^^^^^^^
+--------------------
 
 For up-to-date information on the MD engines that support IMDv3, see `imdclient's documentation on using MD engines with IMDv3`_. Currently supported engines include:
 
-- GROMACS (only in a fork of GROMACS 2025; needs to be compiled from source)
-- LAMMPS (official support since patch_4Feb2025)
-- NAMD (official support in upcoming version 3.1)
+- `GROMACS`_ (only in a fork of GROMACS 2025; needs to be compiled from source)
+- `LAMMPS`_ (official support since *patch_4Feb2025*)
+- `NAMD`_ (official support in upcoming version *3.1*)
 
 Each engine provides configuration options to enable IMDv3 streaming and specify which data types to transmit during simulation execution.
 
 
 IMDReader in MDAnalysis
-^^^^^^^^^^^^^^^^^^^^^^^^
+------------------------
 
 MDAnalysis's :class:`~MDAnalysis.coordinates.IMD.IMDReader` supports the IMDv3 protocol and provides a convenient interface for reading streaming data. It uses the `imdclient`_ package which acts as a client/receiver, gathering data from TCP/IP sockets and making it available through MDAnalysis' familiar Universe interface.
 
@@ -87,7 +88,7 @@ To enable IMDv3 streaming, you need to configure your simulation engine with the
 Below are minimal example configurations for each supported engine. For comprehensive setup instructions and advanced configuration options, see the `imdclient simulation engine documentation`_.
 
 GROMACS
-^^^^^^^
+-------
 
 Add these IMD settings to your ``.mdp`` file:
 
@@ -116,7 +117,7 @@ Run with IMD enabled:
     gmx mdrun -v -nt 4 -imdwait -imdport 8889
 
 LAMMPS
-^^^^^^
+------
 
 Use the IMD fix in your input script:
 
@@ -140,7 +141,7 @@ Use the IMD fix in your input script:
 Run your LAMMPS simulation as usual.
 
 NAMD
-^^^^
+----
 
 Add these IMD settings to your configuration file:
 
@@ -193,7 +194,7 @@ Once your simulation is running with IMD enabled:
        print(f"Protein COM: {center_of_mass}")
 
 
-The ``buffer_size`` parameter (10 MB = 10*1024*1024 bytes in this example) controls the buffer used by `imdclient`_ to temporarily store data received from the socket. This buffer accounts for speed differences between the producer (simulation engine) and receiver (analysis code), preventing data loss when analysis is slower than data transmission. A larger buffer is more suitable for systems with many atoms or high transmission frequencies. For more details on buffer management and optimization, see the `imdclient documentation`_.
+The ``buffer_size`` parameter (10 MB = 10*1024*1024 bytes in this example) controls the buffer used by `imdclient`_ to temporarily store data received from the socket. This buffer accounts for speed differences between the producer (simulation engine) and receiver (analysis code), preventing data loss when analysis is slower than data transmission. A larger buffer is more suitable for systems with many atoms or high transmission frequencies. For more details on buffer management and optimization, see the `buffer-management`_ section.
 
 If you want to stop the analysis after a certain time, you can use the ``break`` statement:
 
@@ -240,7 +241,7 @@ Monitor simulation health in real-time:
                print(f"WARNING: Large displacement detected at {ts.time} ps: {max_displacement:.2f} Å")
 
        # Monitor energies
-       print(f"Potential energy: {ts.data['potential']:.2f}")
+       print(f"Potential energy: {ts.data['potential_energy']:.2f}")
 
        previous_positions = current_positions
 
@@ -259,7 +260,7 @@ The ``buffer_size`` parameter (specified in bytes) controls how much data imdcli
    # Larger buffer for demanding scenarios (50 MB = 50*1024*1024 bytes)
    u = mda.Universe("topol.tpr", "imd://localhost:8889", buffer_size=50*1024*1024)
 
-For detailed information about buffer behavior and usage, see the `imdclient buffer management documentation`_.
+For further information about buffer behavior and usage, see :class:`imdclient.IMDClient.IMDFrameBuffer` and :class:`imdclient.IMDClient.IMDFrame`.
 
 Connection Management
 ---------------------
@@ -301,12 +302,12 @@ The IMDReader provides access to additional simulation data through ``ts.data``:
 
 * ``dt``: Time step size in picoseconds
 * ``step``: Current simulation step number
-* Energy terms: ``potential_energy``, ``total_energy``, etc. (available as an option in NAMD and GROMACS only)
+* Energy terms: ``potential_energy``, ``total_energy``, and the other energy fields (available as an option in NAMD and GROMACS only); the energy term names are the keys documented on :class:`imdclient.IMDClient.IMDFrame`.
 
 .. code-block:: python
 
    for ts in u.trajectory:
-       print(f"Step {ts.data.get('step')}: dt={ts.data.get('dt')} ps")
+       print(f"Step {ts.data['step']}: dt={ts.data['dt']} ps")
 
        # Energy terms available only when IMD-streaming from NAMD and GROMACS only
        for key, value in ts.data.items():
@@ -316,10 +317,10 @@ The IMDReader provides access to additional simulation data through ``ts.data``:
 Integration with MDAnalysis Tools
 =================================
 
-Most MDAnalysis analysis classes work with streaming data, but some limitations apply:
+Most MDAnalysis analysis functions and classes work with streaming data, but some limitations apply:
 
 Compatible Analysis
-^^^^^^^^^^^^^^^^^^^
+-------------------
 
 **What works with streaming:**
 
@@ -336,8 +337,11 @@ Compatible Analysis
   - :class:`~MDAnalysis.analysis.rdf.InterRDF` - Frame-by-frame radial distribution function calculations
   - :class:`~MDAnalysis.analysis.dihedrals.Dihedral` - Dihedral angle accumulation for conformational analysis
   - :class:`~MDAnalysis.analysis.lineardensity.LinearDensity` - Density profile building over streaming frames
-.. note::
-    Passing any backend other than ``backend="serial"`` to these analysis classes will cause them to fail since streams are single-pass and forward-only.
+
+.. imortant::
+    Passing any *backend* other than ``backend="serial"`` to these analysis classes will cause them to fail since streams are single-pass and forward-only.
+
+
 **What doesn't work:**
 
 * **Multi-pass analyses**: Methods requiring multiple trajectory passes, for example:
@@ -354,7 +358,7 @@ Compatible Analysis
 
 .. code-block:: python
 
-   from MDAnalysis.analysis import distances, contacts
+   from MDAnalysis.analysis import distances
 
    u = mda.Universe("system.tpr", "imd://localhost:8889")
 
@@ -370,13 +374,15 @@ Compatible Analysis
        # Contact analysis
        dist_array = distances.distance_array(selection1.positions, selection2.positions)
 
+.. _limitations:
+
 Important Limitations
 =====================
 
 Streaming analysis has fundamental constraints due to its real-time nature:
 
 Data Access Limitations
-^^^^^^^^^^^^^^^^^^^^^^^^
+------------------------
 
 * **No random access**: Cannot jump to arbitrary frames or seek backwards
 * **Forward-only**: Can only iterate through frames as they arrive
@@ -384,19 +390,23 @@ Data Access Limitations
 * **No trajectory length**: Total frame count unknown until simulation ends
 * **No independent copies**: Cannot create multiple reader instances for the same stream
 
-.. note::
-   Multiple client connections to the same IMD port may be possible with some MD engines. For details on engine-specific behavior, see the `imdclient documentation`_.
+  .. tip::
+     Multiple client connections to the same IMD port may be possible with some MD engines. For details on engine-specific behavior, see the `imdclient documentation`_.
+
+
+.. _analysis-constraints:
 
 Analysis Constraints
-^^^^^^^^^^^^^^^^^^^^
+--------------------
 
 * **No timeseries methods**: Cannot use ``trajectory.timeseries()``
 * **No bulk operations**: Cannot extract all data at once
 * **Limited multiprocessing**: Cannot split across processes
 * **Single client**: Only one reader per IMD stream (engine-dependent)
 
+
 Practical Considerations
-^^^^^^^^^^^^^^^^^^^^^^^^^
+-------------------------
 
 **Forward iteration works correctly:**
 
@@ -452,6 +462,7 @@ However, you can set the end frame manually:
 See Also
 ========
 
+* :ref:`MDAnalysis examples </examples/other/streaming_imd.ipynb>` provides a collection of examples for using IMDv3 streaming with MDAnalysis
 * :class:`~MDAnalysis.coordinates.IMD.IMDReader` - Technical API documentation
 * :class:`~MDAnalysis.coordinates.base.StreamReaderBase` - Base class for streaming readers
 * `imdclient documentation`_ - Complete imdclient package documentation
@@ -465,11 +476,13 @@ References
 
 .. _imdclient: https://imdclient.readthedocs.io/
 .. _`imdclient documentation`: https://imdclient.readthedocs.io/
-.. _`imdclient buffer management documentation`: https://imdclient.readthedocs.io/
 .. _`imdclient installation guide`: https://imdclient.readthedocs.io/en/stable/getting_started.html#installation
 .. _`imdclient simulation engine documentation`: https://imdclient.readthedocs.io/en/latest/usage.html
 .. _`imdclient's documentation on using MD engines with IMDv3`: https://imdclient.readthedocs.io/en/latest/usage.html#configuring-the-simulation-engine-for-imdv3
 .. _`IMDv3 implementation`: https://imdclient.readthedocs.io/en/latest/protocol_v3.html
 .. _`IMDv3 protocol specification`: https://imdclient.readthedocs.io/en/latest/protocol_v3.html
+.. _GROMACS: https://www.gromacs.org
+.. _LAMMPS: https://lammps.org
 .. _mdadash: https://mdadash.readthedocs.io/
+.. _NAMD: https://www.ks.uiuc.edu/Research/namd/
 .. _VMD: https://www.ks.uiuc.edu/Research/vmd/
