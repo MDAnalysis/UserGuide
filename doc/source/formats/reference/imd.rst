@@ -7,12 +7,15 @@ IMD (Data streamed via Interactive Molecular Dynamics protocol v3)
 
 .. include:: classes/IMD.txt
 
-**Interactive Molecular Dynamics (IMD)** is a data streaming utility that enables transfer of live simulation data (like coordinates, energies, forces) from molecular dynamics engines to receiving clients while the simulation is running. The :class:`~MDAnalysis.coordinates.IMD.IMDReader` is a reader class for accessing IMD live-streamed data by connecting to a live TCP/IP connection.
+**Interactive Molecular Dynamics (IMD)** is a data streaming protocol that enables transfer of live simulation data (like coordinates, energies, forces) from molecular dynamics engines to receiving clients while the simulation is running; the protocol was originally invented for real-time visualization and manipulation of running simulations :footcite:p:`IMDv1:2001,IMDv2`. The IMDv3 protocol, which is the current version, was introduced in 2026 by :footcite:p:`imdclient:2026` in order to fix shortcomings of the IMDv2 protocol to make it suitable for full-feature trajectory analysis. The :class:`~MDAnalysis.coordinates.IMD.IMDReader` is a reader class for accessing IMD live-streamed data by connecting to a live TCP/IP connection.
 
 IMD is particularly useful for long-running simulations, adaptive sampling workflows, real-time quality control, and storage-constrained environments where immediate analysis is needed without writing large trajectory files. More details are provided below.
 
 .. note::
-   MDAnalysis supports **IMDv3 only**, which uses the IMDv3 protocol to provide continuous, gap-free streaming and is implemented in modern versions of GROMACS, LAMMPS, and NAMD. IMDv2, while widely available, was designed primarily for visualization and doesn't enforce a consistent number of integration steps between transmitted frames
+   MDAnalysis currently only supports **IMDv3 only**, which uses the IMDv3 protocol to provide continuous, gap-free streaming. IMDv2, while widely available, was designed primarily for visualization and lacks information such as unit cell dimensions, current time of the simulation frame, and only transmits positions, not velocities or forces.
+
+.. SeeAlso::
+   `mdadash`_ is a tool for analyzing and visualizing MD data in real-time, using IMDv3 streaming.
 
 What is Streaming?
 ==================
@@ -22,24 +25,34 @@ Streaming involves sending and processing data in real-time as it is generated, 
 Interactive Molecular Dynamics (IMD)
 ------------------------------------
 
-Interactive Molecular Dynamics (IMD) is a specific implementation of streaming for molecular dynamics simulations [#imd2001]_. IMD establishes a TCP/IP socket connection between the simulation engine and receiving client, enabling real-time transmission of simulation data while the simulation is running. It uses a custom protocol that governs the format and type of simulation data that is exchanged.
+Interactive Molecular Dynamics (IMD) is a specific implementation of streaming for molecular dynamics simulations :footcite:p:`IMDv1:2001,IMDv2`. IMD establishes a TCP/IP socket connection between the simulation engine and receiving client, enabling real-time transmission of simulation data while the simulation is running. It uses a custom protocol that governs the format and type of simulation data that is exchanged.
 
-The previous implementation, IMDv2, was primarily designed for visualization purposes and was built to connect to the `VMD <https://www.ks.uiuc.edu/Research/vmd/>`_ molecular visualization program [#imdv2]_. It enabled the transmission of coordinates and energies to VMD for real-time visualization of running simulations. The IMDv3 implementation, however, is designed for more general streaming applications beyond visualization, enabling the transfer of positions, velocities, forces, energies, and timing information [#imdv3]_.
+The previous implementation, IMDv2, was primarily designed for visualization purposes and was built to connect to the `VMD <https://www.ks.uiuc.edu/Research/vmd/>`_ molecular visualization program. It enabled the transmission of coordinates and energies to VMD for real-time visualization of running simulations. The `IMDv3 implementation <https://imdclient.readthedocs.io/en/latest/protocol_v3.html>`_, however, is designed for more general streaming applications beyond visualization, enabling the transfer of positions, velocities, forces, energies, and timing information :footcite:p:`imdclient:2026`.
 
 IMDv3 in MD Engines
 ^^^^^^^^^^^^^^^^^^^^
 
-The IMDv3 protocol is currently implemented in popular MD engines including GROMACS, LAMMPS, and NAMD. Each engine provides configuration options to enable IMDv3 streaming and specify which data types to transmit during simulation execution.
+For up-to-date information on the MD engines that support IMDv3, see `imdclient's documentation on using MD engines with IMDv3 <https://imdclient.readthedocs.io/en/latest/usage.html#configuring-the-simulation-engine-for-imdv3>`_. Currently supported engines include:
+
+- GROMACS (only in a fork of GROMACS 2025; needs to be compiled from source)
+- LAMMPS (official support since patch_4Feb2025)
+- NAMD (official support in upcoming version 3.1)
+
+Each engine provides configuration options to enable IMDv3 streaming and specify which data types to transmit during simulation execution.
+
 
 IMDReader in MDAnalysis
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-MDAnalysis's :class:`~MDAnalysis.coordinates.IMD.IMDReader` supports the IMDv3 protocol and provides a convenient interface for reading streaming data. It uses the `imdclient <https://imdclient.readthedocs.io/>`_ package which acts as a client/receiver, gathering data from TCP/IP sockets and making it available through MDAnalysis's familiar Universe interface.
+MDAnalysis's :class:`~MDAnalysis.coordinates.IMD.IMDReader` supports the IMDv3 protocol and provides a convenient interface for reading streaming data. It uses the `imdclient`_ package which acts as a client/receiver, gathering data from TCP/IP sockets and making it available through MDAnalysis' familiar Universe interface.
 
 When to Use Streaming?
 ======================
 
 Streaming analysis is particularly valuable for:
+
+**Storage-constrained environments**
+    Analyze data as it's generated without storing large trajectory files, e.g., when high-frequency data is needed.
 
 **Long-running simulations**
     Early detection of problems (crashes, artifacts, equilibration issues) can save computational resources.
@@ -50,8 +63,8 @@ Streaming analysis is particularly valuable for:
 **Interactive research**
     Immediate feedback allows researchers to make informed decisions about continuing, modifying, or terminating simulations.
 
-**Storage-constrained environments**
-    Analyze data as it's generated without storing large trajectory files.
+See :footcite:p:`imdclient:2026` for more details and examples.
+
 
 Installation and Setup
 ======================
@@ -179,11 +192,20 @@ Once your simulation is running with IMD enabled:
        center_of_mass = selected_atoms.center_of_mass()
        print(f"Protein COM: {center_of_mass}")
 
-       # Optional: break on some condition
-       if ts.time > 1000:  # Stop after 1000 ps
-           break
 
 The ``buffer_size`` parameter (10 MB = 10*1024*1024 bytes in this example) controls the buffer used by `imdclient <https://imdclient.readthedocs.io/>`_ to temporarily store data received from the socket. This buffer accounts for speed differences between the producer (simulation engine) and receiver (analysis code), preventing data loss when analysis is slower than data transmission. A larger buffer is more suitable for systems with many atoms or high transmission frequencies. For more details on buffer management and optimization, see the `imdclient documentation <https://imdclient.readthedocs.io/>`_.
+
+If you want to stop the analysis after a certain time, you can use the ``break`` statement:
+
+.. code-block:: python
+
+   for ts in u.trajectory:
+       if ts.time > 1000:   # Stop after 1000 ps
+           break
+
+       # Your analysis code here
+       center_of_mass = selected_atoms.center_of_mass()
+       print(f"Protein COM: {center_of_mass}")
 
 Real-time Quality Control
 -------------------------
@@ -224,6 +246,8 @@ Monitor simulation health in real-time:
 
 Advanced Features
 =================
+
+.. _buffer-management:
 
 Buffer Management
 -----------------
@@ -405,6 +429,15 @@ Practical Considerations
    for ts in u.trajectory[:10]:  # ValueError
        pass
 
+However, you can set the end frame manually:
+
+.. code-block:: python
+
+   for ts in u.trajectory:
+       if ts.frame >= 10:
+           break
+        pass
+
 **Restarting iteration will not work as expected:**
 
 .. code-block:: python
@@ -427,8 +460,8 @@ See Also
 References
 ==========
 
-.. [#imd2001] John E. Stone, Justin Gullingsrud, and Klaus Schulten. A system for interactive molecular dynamics simulation. In Proceedings of the 2001 Symposium on Interactive 3D Graphics, I3D '01, 191–194. New York, NY, USA, 2001. Association for Computing Machinery. `<https://dl.acm.org/doi/10.1145/364338.364398>`_
+.. footbibliography::
 
-.. [#imdv2] IMDv2 protocol implementation. `VMD Interactive Molecular Dynamics <https://www.ks.uiuc.edu/Research/vmd/imd/>`_. Accessed: 2024.
 
-.. [#imdv3] IMDv3 protocol specification. `imdclient documentation <https://imdclient.readthedocs.io/en/latest/protocol_v3.html>`_. Accessed: 2024.
+.. _imdclient: https://imdclient.readthedocs.io/
+.. _mdadash: https://mdadash.readthedocs.io/
