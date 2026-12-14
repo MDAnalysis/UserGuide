@@ -347,14 +347,14 @@
 <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">32</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
 <span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">u</span><span class="o">.</span><span class="n">guess_TopologyAttrs</span><span class="p">(</span><span class="n">to_guess</span><span class="o">=</span><span class="p">[</span><span class="s2">"bonds"</span><span class="p">])</span>
 
-<span class="nn">File ~/micromamba/envs/mda-user-guide/lib/python3.12/site-packages/MDAnalysis/core/universe.py:1936,</span> in <span class="ni">Universe.guess_TopologyAttrs</span><span class="nt">(self, context, to_guess, force_guess, error_if_missing, **kwargs)</span>
+<span class="nn">File ~/work/UserGuide/UserGuide/.pixi/envs/default/lib/python3.12/site-packages/MDAnalysis/core/universe.py:1936,</span> in <span class="ni">Universe.guess_TopologyAttrs</span><span class="nt">(self, context, to_guess, force_guess, error_if_missing, **kwargs)</span>
 <span class="g g-Whitespace">   </span><span class="mi">1934</span> <span class="n">fg</span> <span class="o">=</span> <span class="n">attr</span> <span class="ow">in</span> <span class="n">force_guess</span>
 <span class="g g-Whitespace">   </span><span class="mi">1935</span> <span class="k">try</span><span class="p">:</span>
 <span class="ne">-&gt; </span><span class="mi">1936</span>     <span class="n">values</span> <span class="o">=</span> <span class="n">guesser</span><span class="o">.</span><span class="n">guess_attr</span><span class="p">(</span><span class="n">attr</span><span class="p">,</span> <span class="n">fg</span><span class="p">)</span>
 <span class="g g-Whitespace">   </span><span class="mi">1937</span> <span class="k">except</span> <span class="n">NoDataError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
 <span class="g g-Whitespace">   </span><span class="mi">1938</span>     <span class="k">if</span> <span class="n">error_if_missing</span> <span class="ow">or</span> <span class="n">fg</span><span class="p">:</span>
 
-<span class="nn">File ~/micromamba/envs/mda-user-guide/lib/python3.12/site-packages/MDAnalysis/guesser/base.py:163,</span> in <span class="ni">GuesserBase.guess_attr</span><span class="nt">(self, attr_to_guess, force_guess)</span>
+<span class="nn">File ~/work/UserGuide/UserGuide/.pixi/envs/default/lib/python3.12/site-packages/MDAnalysis/guesser/base.py:163,</span> in <span class="ni">GuesserBase.guess_attr</span><span class="nt">(self, attr_to_guess, force_guess)</span>
 <span class="g g-Whitespace">    </span><span class="mi">159</span> <span class="c1"># Connection attributes should be just returned as they are always</span>
 <span class="g g-Whitespace">    </span><span class="mi">160</span> <span class="c1"># appended to the Universe. ``force_guess`` handling should happen</span>
 <span class="g g-Whitespace">    </span><span class="mi">161</span> <span class="c1"># at Universe level.</span>
@@ -363,7 +363,7 @@
 <span class="g g-Whitespace">    </span><span class="mi">165</span> <span class="c1"># check if the topology already has the attribute to partially guess it</span>
 <span class="g g-Whitespace">    </span><span class="mi">166</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_universe</span><span class="o">.</span><span class="n">atoms</span><span class="p">,</span> <span class="n">attr_to_guess</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">force_guess</span><span class="p">:</span>
 
-<span class="nn">File ~/micromamba/envs/mda-user-guide/lib/python3.12/site-packages/MDAnalysis/guesser/default_guesser.py:442,</span> in <span class="ni">DefaultGuesser.guess_bonds</span><span class="nt">(self, atoms, coords)</span>
+<span class="nn">File ~/work/UserGuide/UserGuide/.pixi/envs/default/lib/python3.12/site-packages/MDAnalysis/guesser/default_guesser.py:442,</span> in <span class="ni">DefaultGuesser.guess_bonds</span><span class="nt">(self, atoms, coords)</span>
 <span class="g g-Whitespace">    </span><span class="mi">440</span> <span class="c1"># check that all types have a defined vdw</span>
 <span class="g g-Whitespace">    </span><span class="mi">441</span> <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">val</span> <span class="ow">in</span> <span class="n">vdwradii</span> <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">atomtypes</span><span class="p">)):</span>
 <span class="ne">--&gt; </span><span class="mi">442</span>     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
@@ -379,7 +379,7 @@
 <span class="g g-Whitespace">    </span><span class="mi">453</span> <span class="n">lower_bound</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"lower_bound"</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
 <span class="g g-Whitespace">    </span><span class="mi">455</span> <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"box"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
-<span class="ne">ValueError</span>: vdw radii for types: 29, 6, 26, 1, 24, 32, 31, 2, 57, 20, 55, 21, 25, 22, 54, 51, 30, 70, 9, 56, 73, 50, 3, 23, 7, 72, 5, 81, 10, 52. These can be defined manually using the keyword 'vdwradii'
+<span class="ne">ValueError</span>: vdw radii for types: 3, 52, 31, 29, 23, 51, 20, 73, 1, 56, 10, 57, 25, 6, 9, 30, 32, 55, 50, 2, 24, 21, 72, 22, 81, 70, 5, 26, 7, 54. These can be defined manually using the keyword 'vdwradii'
 </pre></div>
 </div>
 <p>However, the snippet below will re-guess the types, and now bond-guessing can work as the elements have vdW radii defined:</p>
