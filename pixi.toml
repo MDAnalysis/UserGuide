@@ -1,0 +1,86 @@
+[workspace]
+authors = ["MDAnalysis Development Team <mdanalysis@numfocus.org>"]
+channels = ['conda-forge']
+name = "mda-user-guide"
+platforms = [
+  'osx-arm64',
+  'linux-64',
+]
+requires-pixi = ">=0.84.2"
+
+
+[dependencies]
+# mdanalysis dependencies
+numpy = "<2.5"
+openmm = ">=7.0.0"
+parmed = "*"
+scikit-learn = ">=1.1.2"
+pyedr = ">=0.7"
+# building documentation
+mdanalysis-sphinx-theme = ">=1.3.0"
+docutils = "*"
+pandoc = "*"
+pybtex = "*"
+sphinx = "*"
+sphinxcontrib-bibtex = "*"
+tabulate = "*"
+# extensions
+ipython = "*"
+ipywidgets = "<8.0.0"
+jupyter_contrib_nbextensions = "*"
+myst-parser = "*"
+nbconvert = "*" # not called by any notebook explicitly but to download notebooks, or in nbsphinx
+nbformat = "*"
+nbsphinx = "*"
+notebook = "<7"
+# used for visualising/plotting
+graphviz = "*"
+ipygany = "*"
+plotly = "*"
+python-graphviz = "*"
+pyvista = "*"
+scikit-image = "*"
+seaborn = ">=0.12.1"
+# parallelization
+distributed = "*"
+dask = "*"
+# used for visualising/making movies of molecules
+nglview = "*"
+moviepy = "*"
+# used for notebook testing
+pytest = "*"
+python = "3.12.*"
+pip = "*"
+hole2 = "*"
+# extensions
+sphinx-sitemap = "*"
+# used for notebook testing
+nbval = "*"
+# developer tooling
+pre-commit = "*"
+# doc generation dependency
+pygithub = "*"
+# mdanalysis test data
+mdanalysisdata = "*"
+syrupy = "*" # snapshot tests
+
+[pypi-dependencies]
+# mdakits - these have to remain as pypi dependencies due to requiring mdanalysis
+pathsimanalysis = "*"
+mdahole2 = "*"
+waterdynamics = "*"
+
+# mdanalysis and its tests from the develop branch
+[feature.mda-develop.pypi-dependencies]
+mdanalysis = { git = "https://github.com/MDAnalysis/mdanalysis", rev = "develop", subdirectory = "package" }
+mdanalysistests = { git = "https://github.com/MDAnalysis/mdanalysis", rev = "develop", subdirectory = "testsuite" }
+
+# latest released mdanalysis and its tests, used to build the docs for a release
+# note that the lock file has to be updated before the newest version is used
+[feature.mda-release.pypi-dependencies]
+mdanalysis = "*"
+mdanalysistests = "*"
+
+[environments]
+default = ["mda-develop"]
+release = ["mda-release"]
