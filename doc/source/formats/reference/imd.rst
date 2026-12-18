@@ -448,7 +448,7 @@ Practical considerations
 .. code-block:: python
 
    # This will NOT work - random access
-   ts = u.trajectory[10]  # ValueError
+   ts = u.trajectory[10]  # TypeError
 
 **Backward iteration will fail:**
 
