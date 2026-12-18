@@ -36,8 +36,8 @@ IMDv3 in MD Engines
 For up-to-date information on the MD engines that support IMDv3, see `imdclient's documentation on using MD engines with IMDv3`_. Currently supported engines include:
 
 - `GROMACS`_ (only in a fork of GROMACS 2025; needs to be compiled from source)
-- `LAMMPS`_ (official support since *patch_4Feb2025*)
-- `NAMD`_ (official support in upcoming version *3.1*)
+- `LAMMPS`_ (official support since *patch_4Feb2025*; GPU-compliant implementation is available on a fork currently)
+- `NAMD`_ (official support in upcoming version *3.1*; GPU-compliant implementation is available on a fork currently)
 
 Each engine provides configuration options to enable IMDv3 streaming and specify which data types to transmit during simulation execution.
 
