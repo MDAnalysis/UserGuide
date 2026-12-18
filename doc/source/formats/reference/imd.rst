@@ -244,8 +244,10 @@ Monitor simulation health in real-time:
            if max_displacement > 10.0:  # Atoms moved > 10 Å in one step
                print(f"WARNING: Large displacement detected at {ts.time} ps: {max_displacement:.2f} Å")
 
-       # Monitor energies
-       print(f"Potential energy: {ts.data['potential_energy']:.2f}")
+       # Monitor energies for NAMD and GROMACS only
+       energy = ts.data.get("potential_energy")
+       if energy is not None:
+           print(f"Potential energy: {energy:.2f} kJ/mol")
 
        previous_positions = current_positions
 
