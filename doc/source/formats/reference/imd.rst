@@ -78,10 +78,10 @@ MDAnalysis with IMDv3 streaming support
 
 Install *MDAnalysis* with IMDv3 streaming support (≥2.10.0) and *imdclient* (≥0.2.2) using ``pip`` or ``mamba/conda``.
 
-*imdclient* is is an optional dependency that must be installed separately from MDAnalysis. For detailed installation instructions, see the `imdclient installation guide`_.
+*imdclient* is an optional dependency that must be installed separately from MDAnalysis. For detailed installation instructions, see the `imdclient installation guide`_.
 
 .. note::
-   MDAnalysis requires ``imdclient >= 0.2.2`` for its current IMDv3 streamingimplementation.
+   MDAnalysis requires ``imdclient >= 0.2.2`` for its current IMDv3 streaming implementation.
 
 
 MD engine configuration
