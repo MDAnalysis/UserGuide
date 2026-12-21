@@ -1,0 +1,797 @@
+
+
+
+  
+    
+  
+
+
+
+
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.1/css/academicons.min.css" integrity="sha512-b1ASx0WHgVFL5ZQhTgiPWX+68KjS38Jk87jg7pe+qC7q9YkEtFq0z7xCglv7qGIs/68d3mAp+StfC8WKC5SSAg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="shortcut icon" href="../../_static/logo/mda_favicon.ico">
+</head>
+
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMD (Data streamed via Interactive Molecular Dynamics protocol v3) &mdash; MDAnalysis User Guide  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/site.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+
+  
+    <link rel="canonical" href="https://userguide.mdanalysis.org/formats/reference/imd.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script src="../../_static/js/versions.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="search" type="application/opensearchdescription+xml"
+          title="Search within MDAnalysis User Guide  documentation"
+          href="../../_static/opensearch.xml"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="IN, FHIAIMS (FHI-aims input files)" href="in.html" />
+    <link rel="prev" title="GSD (HOOMD GSD file)" href="gsd.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+
+
+
+  
+
+
+
+
+<a href="../../index.html">
+  
+    <img src="../../_static/user_guide.png" class="logo" alt="Logo"/>
+</a>
+
+
+  
+  
+  
+    <div class="version">
+      2.11.0
+    </div>
+  
+
+
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div>
+<div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+    
+    <!-- <p class="caption" role="heading"></p> -->
+    <ul>
+        
+        <li class="toctree-l1"><a class="reference internal" href="https://mdanalysis.org">MDAnalysis</a></li>
+        
+        <li class="toctree-l1"><a class="reference internal" href="https://docs.mdanalysis.org/stable">API docs (stable)</a></li>
+        
+        <li class="toctree-l1"><a class="reference internal" href="https://docs.mdanalysis.org/dev">API docs (development)</a></li>
+        
+        <li class="toctree-l1"><a class="reference internal" href="https://mdakits.mdanalysis.org/">MDAKits</a></li>
+        
+    </ul>
+    
+        <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/quickstart.html">Quick start guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently asked questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/README.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../releases.html">MDAnalysis Release Notes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Data structures</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../universe.html">Universe</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../atomgroup.html">AtomGroup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../groups_of_atoms.html">Groups of atoms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../selections.html">Atom selection language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../topology_system.html">The topology system</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guessing.html">Guessing Topology Attributes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Trajectories</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../trajectories/trajectories.html">Trajectories</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../trajectories/slicing_trajectories.html">Slicing trajectories</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../trajectories/transformations.html">On-the-fly transformations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../units.html">Units and constants</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Input/output</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../reading_and_writing.html">Reading and writing files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Format overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../auxiliary.html">Auxiliary files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../selection_exporters.html">Selection exporters</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../format_reference.html">Format reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="chemfiles.html">chemfiles (chemfiles Trajectory or file)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="config.html">CONFIG (DL_Poly Config)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="config.html#history-dl-poly-config">HISTORY (DL_Poly Config)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coor.html">COOR, NAMBDIN (NAMD binary restart files)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="crd.html">CRD (CHARMM CARD files)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data.html">DATA (LAMMPS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcd.html">DCD (CHARMM, NAMD, or LAMMPS trajectory)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dcd_lammps.html">DCD (Flexible LAMMPS trajectory)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dms.html">DMS (Desmond Molecular Structure files)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gms.html">GMS (Gamess trajectory)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gro.html">GRO (GROMACS structure file)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gsd.html">GSD (HOOMD GSD file)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">IMD (Data streamed via Interactive Molecular Dynamics protocol v3)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#what-is-streaming">What is streaming?</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#interactive-molecular-dynamics-imd">Interactive Molecular Dynamics (IMD)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imdv3-in-md-engines">IMDv3 in MD Engines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#imdreader-in-mdanalysis">IMDReader in MDAnalysis</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#when-to-use-streaming">When to use streaming?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#installation-and-setup">Installation and setup</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mdanalysis-with-imdv3-streaming-support">MDAnalysis with IMDv3 streaming support</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#md-engine-configuration">MD engine configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gromacs">GROMACS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#lammps">LAMMPS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#namd">NAMD</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#basic-usage">Basic usage</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#connecting-to-a-running-simulation">Connecting to a running simulation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#real-time-quality-control">Real-time quality control</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#advanced-features">Advanced features</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#buffer-management">Buffer management</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#connection-management">Connection management</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#available-data">Available Data</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#integration-with-mdanalysis-tools">Integration with MDAnalysis tools</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#compatible-analysis-functions-and-classes">Compatible analysis functions and classes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#important-limitations">Important limitations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#data-access-limitations">Data access limitations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#analysis-constraints">Analysis constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#practical-considerations">Practical considerations</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#see-also">See Also</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="in.html">IN, FHIAIMS (FHI-aims input files)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inpcrd.html">INPCRD, RESTRT (AMBER restart files)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="itp.html">ITP (GROMACS portable topology files)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lammpsdump.html">LAMMPSDUMP (LAMMPS ascii dump file)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mmtf.html">MMTF (Macromolecular Transmission Format)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mol2.html">MOL2 (Tripos structure)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ncdf.html">NCDF, NC (AMBER NetCDF trajectory)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parmed.html">ParmEd (ParmEd Structure)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pdb.html">PDB, ENT (Standard PDB file)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pdbqt.html">PDBQT (Autodock structure)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pqr.html">PQR file (PDB2PQR / APBS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="psf.html">PSF (CHARMM, NAMD, or XPLOR protein structure file)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tng.html">TNG (Trajectory Next Generation)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="top.html">TOP, PRMTOP, PARM7 (AMBER topology)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tpr.html">TPR (GROMACS run topology files)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trj.html">TRJ, MDCRD, CRDBOX (AMBER ASCII trajectory)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trr.html">TRR (GROMACS lossless trajectory file)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trz.html">TRZ (IBIsCO and YASP trajectory)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="txyz.html">TXYZ, ARC (Tinker)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xml.html">XML (HOOMD)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xpdb.html">XPDB (Extended PDB file)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xtc.html">XTC (GROMACS compressed trajectory file)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="xyz.html">XYZ trajectory</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/analysis/README.html">Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/analysis/README.html#alignments-and-rms-fitting">Alignments and RMS fitting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/analysis/README.html#distances-and-contacts">Distances and contacts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/analysis/README.html#trajectory-similarity">Trajectory similarity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/analysis/README.html#structure">Structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/analysis/README.html#volumetric-analyses">Volumetric analyses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/analysis/README.html#dimension-reduction">Dimension reduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/analysis/README.html#polymers-and-membranes">Polymers and membranes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/analysis/README.html#hydrogen-bond-analysis">Hydrogen Bond Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/analysis/custom_trajectory_analysis.html">Writing your own trajectory analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/analysis/custom_parallel_analysis.html">Parallelizing analysis</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Advanced</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../standard_selections.html">Standard residues in MDAnalysis selections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advanced_topology.html">Advanced topology concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../datasets.html">Example data</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing to MDAnalysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing_code.html">Contributing to the main codebase</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing_docs.html">Contributing to the user guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../preparing_releases_and_hotfixes.html">Preparing a release</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../module_imports.html">Module imports in MDAnalysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../testing.html">Tests in MDAnalysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+
+</div>
+
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">MDAnalysis User Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../format_reference.html">Format reference</a></li>
+      <li class="breadcrumb-item active">IMD (Data streamed via Interactive Molecular Dynamics protocol v3)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/formats/reference/imd.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="imd-data-streamed-via-interactive-molecular-dynamics-protocol-v3">
+<span id="imd-format"></span><h1>IMD (Data streamed via Interactive Molecular Dynamics protocol v3)<a class="headerlink" href="#imd-data-streamed-via-interactive-molecular-dynamics-protocol-v3" title="Link to this heading"></a></h1>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><strong>Coordinate reader</strong></p></td>
+<td><p><a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/coordinates/IMD.html#MDAnalysis.coordinates.IMD.IMDReader" title="(in MDAnalysis v2.11.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">MDAnalysis.coordinates.IMD.IMDReader</span></code></a></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interactive Molecular Dynamics (IMD)</strong> is a data streaming protocol that enables transfer of live simulation data (like coordinates, energies, forces) from molecular dynamics engines to receiving clients while the simulation is running; the protocol was originally invented for real-time visualization and manipulation of running simulations <a class="footnote-reference brackets" href="#footcite-imdv1-2001" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-imdv2" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>. The IMDv3 protocol, which is the current version, was introduced in 2026 by Thirumalaiswamy et al. <a class="footnote-reference brackets" href="#footcite-imdclient-2026" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a> in order to fix shortcomings of the IMDv2 protocol to make it suitable for full-feature trajectory analysis. The <a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/coordinates/IMD.html#MDAnalysis.coordinates.IMD.IMDReader" title="(in MDAnalysis v2.11.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IMDReader</span></code></a> is a reader class for accessing IMD live-streamed data by connecting to a live TCP/IP connection.</p>
+<p>IMD is particularly useful for long-running simulations, adaptive sampling workflows, real-time quality control, and storage-constrained environments where immediate analysis is needed without writing large trajectory files. More details are provided below.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>MDAnalysis currently supports <strong>IMDv3 only</strong>, which uses the IMDv3 protocol to provide continuous, gap-free streaming. IMDv2, while widely available, was designed primarily for visualization and lacks information such as unit cell dimensions, current time of the simulation frame, and only transmits positions, not velocities or forces.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference external" href="https://mdadash.readthedocs.io/">mdadash</a> is a browser-based real-time dashboard for monitoring, tracking and analyzing running MD simulations, using IMDv3 streaming.</p>
+</div>
+<section id="what-is-streaming">
+<h2>What is streaming?<a class="headerlink" href="#what-is-streaming" title="Link to this heading"></a></h2>
+<p>Streaming involves sending and processing data in real-time as it is generated, rather than storing it for later analysis. In molecular dynamics, this means transmitting simulation data to a client on-the-fly while the simulation is running, without writing large trajectory files to disk. The simulation engine acts as a data producer, while the analysis client serves as a receiver that receives this data in real-time.</p>
+<section id="interactive-molecular-dynamics-imd">
+<h3>Interactive Molecular Dynamics (IMD)<a class="headerlink" href="#interactive-molecular-dynamics-imd" title="Link to this heading"></a></h3>
+<p>Interactive Molecular Dynamics (IMD) is a specific implementation of streaming for molecular dynamics simulations <a class="footnote-reference brackets" href="#footcite-imdv1-2001" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#footcite-imdv2" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>. IMD establishes a TCP/IP socket connection between the simulation engine and receiving client, enabling real-time transmission of simulation data while the simulation is running. It uses a custom protocol that governs the format and type of simulation data that is exchanged.</p>
+<p>The previous implementation, IMDv2, was primarily designed for visualization purposes and was built to connect to the <a class="reference external" href="https://www.ks.uiuc.edu/Research/vmd/">VMD</a> molecular visualization program. It enabled the transmission of coordinates and energies to VMD for real-time visualization of running simulations. The <a class="reference external" href="https://imdclient.readthedocs.io/en/latest/protocol_v3.html">IMDv3 implementation</a>, however, is designed for more general streaming applications beyond visualization, enabling the transfer of positions, velocities, forces, energies, and timing information <a class="footnote-reference brackets" href="#footcite-imdclient-2026" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>.</p>
+</section>
+<section id="imdv3-in-md-engines">
+<h3>IMDv3 in MD Engines<a class="headerlink" href="#imdv3-in-md-engines" title="Link to this heading"></a></h3>
+<p>For up-to-date information on the MD engines that support IMDv3, see <a class="reference external" href="https://imdclient.readthedocs.io/en/latest/usage.html#configuring-the-simulation-engine-for-imdv3">imdclient’s documentation on using MD engines with IMDv3</a>. Currently supported engines include:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.gromacs.org">GROMACS</a> (only in a fork of GROMACS 2025; needs to be compiled from source)</p></li>
+<li><p><a class="reference external" href="https://lammps.org">LAMMPS</a> (official support since <em>patch_4Feb2025</em>)</p></li>
+<li><p><a class="reference external" href="https://www.ks.uiuc.edu/Research/namd/">NAMD</a> (official support in upcoming version <em>3.1</em>)</p></li>
+</ul>
+<p>Each engine provides configuration options to enable IMDv3 streaming and specify which data types to transmit during simulation execution.</p>
+</section>
+<section id="imdreader-in-mdanalysis">
+<h3>IMDReader in MDAnalysis<a class="headerlink" href="#imdreader-in-mdanalysis" title="Link to this heading"></a></h3>
+<p>MDAnalysis’s <a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/coordinates/IMD.html#MDAnalysis.coordinates.IMD.IMDReader" title="(in MDAnalysis v2.11.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IMDReader</span></code></a> supports the IMDv3 protocol and provides a convenient interface for reading streaming data. It uses the <a class="reference external" href="https://imdclient.readthedocs.io/">imdclient</a> package which acts as a client/receiver, gathering data from TCP/IP sockets and making it available through MDAnalysis’ familiar Universe interface.</p>
+</section>
+</section>
+<section id="when-to-use-streaming">
+<h2>When to use streaming?<a class="headerlink" href="#when-to-use-streaming" title="Link to this heading"></a></h2>
+<p>Streaming analysis is particularly valuable for:</p>
+<dl class="simple">
+<dt><strong>Storage-constrained environments</strong></dt><dd><p>Analyze data as it’s generated without storing large trajectory files, e.g., when high-frequency data is needed.</p>
+</dd>
+<dt><strong>Long-running simulations</strong></dt><dd><p>Early detection of problems (crashes, artifacts, equilibration issues) can save computational resources.</p>
+</dd>
+<dt><strong>Adaptive sampling workflows</strong></dt><dd><p>Real-time analysis can guide simulation parameters or trigger enhanced sampling methods.</p>
+</dd>
+<dt><strong>Interactive research</strong></dt><dd><p>Immediate feedback allows researchers to make informed decisions about continuing, modifying, or terminating simulations.</p>
+</dd>
+</dl>
+<p>See <a class="footnote-reference brackets" href="#footcite-imdclient-2026" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a> for more details and examples.</p>
+</section>
+<section id="installation-and-setup">
+<h2>Installation and setup<a class="headerlink" href="#installation-and-setup" title="Link to this heading"></a></h2>
+<p>You will need an IMDv3-compatible MD engine (the producer) and MDAnalysis with IMDv3 streaming support (the client) to connect to the MD engine.</p>
+<section id="mdanalysis-with-imdv3-streaming-support">
+<h3>MDAnalysis with IMDv3 streaming support<a class="headerlink" href="#mdanalysis-with-imdv3-streaming-support" title="Link to this heading"></a></h3>
+<p>Install <em>MDAnalysis</em> with IMDv3 streaming support (≥2.10.0) and <em>imdclient</em> (≥0.2.2) using <code class="docutils literal notranslate"><span class="pre">pip</span></code> or <code class="docutils literal notranslate"><span class="pre">mamba/conda</span></code>.</p>
+<p><em>imdclient</em> is an optional dependency that must be installed separately from MDAnalysis. For detailed installation instructions, see the <a class="reference external" href="https://imdclient.readthedocs.io/en/stable/getting_started.html#installation">imdclient installation guide</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>MDAnalysis requires <code class="docutils literal notranslate"><span class="pre">imdclient</span> <span class="pre">&gt;=</span> <span class="pre">0.2.2</span></code> for its current IMDv3 streaming implementation.</p>
+</div>
+</section>
+<section id="md-engine-configuration">
+<h3>MD engine configuration<a class="headerlink" href="#md-engine-configuration" title="Link to this heading"></a></h3>
+<p>To enable IMDv3 streaming, you need to configure your simulation engine with the appropriate IMD settings. The key parameters are:</p>
+<ul class="simple">
+<li><p><strong>IMD version</strong>: Must be set to 3 for compatibility with MDAnalysis</p></li>
+<li><p><strong>Port</strong>: Network port for the IMD connection (typically 8889)</p></li>
+<li><p><strong>Data transfer rate</strong>: How frequently data is sent (e.g., every 100 steps)</p></li>
+<li><p><strong>Data types</strong>: Which simulation data to stream (coordinates, energies, velocities, etc.)</p></li>
+</ul>
+<p>Below are minimal example configurations for each supported engine. For comprehensive setup instructions and advanced configuration options, see the <a class="reference external" href="https://imdclient.readthedocs.io/en/latest/usage.html">imdclient simulation engine documentation</a>.</p>
+</section>
+<section id="gromacs">
+<h3>GROMACS<a class="headerlink" href="#gromacs" title="Link to this heading"></a></h3>
+<p>Add these IMD settings to your <code class="docutils literal notranslate"><span class="pre">.mdp</span></code> file:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>; Required IMD settings
+IMD-version      = 3        ; Use IMDv3 protocol (2/3)
+IMD-group        = System   ; Atom group to stream (System = all atoms)
+IMD-nst          = 100      ; Send data every 100 steps
+
+; Data streams - specify what to send
+IMD-time         = Yes       ; Stream timing information (Yes/No)
+IMD-energies     = Yes       ; Stream energy data (Yes/No)
+IMD-box          = Yes       ; Stream box dimensions (for PBC analysis) (Yes/No)
+IMD-coords       = Yes       ; Stream coordinates (Yes/No)
+IMD-vels         = Yes       ; Stream velocities (Yes/No)
+IMD-forces       = Yes       ; Stream forces (Yes/No)
+
+; Coordinate processing
+IMD-unwrap       = Yes       ; Unwrap coordinates across PBC (Yes/No)
+</pre></div>
+</div>
+<p>Run with IMD enabled:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gmx<span class="w"> </span>mdrun<span class="w"> </span>-v<span class="w"> </span>-nt<span class="w"> </span><span class="m">4</span><span class="w"> </span>-imdwait<span class="w"> </span>-imdport<span class="w"> </span><span class="m">8889</span>
+</pre></div>
+</div>
+</section>
+<section id="lammps">
+<h3>LAMMPS<a class="headerlink" href="#lammps" title="Link to this heading"></a></h3>
+<p>Use the IMD fix in your input script:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># Complete IMD configuration
+fix imd all imd 8889 trate 100 version 3 unwrap yes time yes box yes coordinates yes velocities yes forces yes
+
+# Parameters explained:
+# 8889: Network port for connection
+# trate 100: Send data every 100 timesteps (transmission rate)
+# version 3: Use IMDv3 protocol (2/3)
+# unwrap yes: Unwrap coordinates across PBC (yes/no)
+# time yes: Send timing information (yes/no)
+# box yes: Send box dimensions (for PBC analysis) (yes/no)
+# coordinates yes: Send atomic coordinates (yes/no)
+# velocities yes: Send velocity data (yes/no)
+# forces yes: Send force data (yes/no)
+# Note: Energy streaming not supported in LAMMPS IMD fix
+</pre></div>
+</div>
+<p>Run your LAMMPS simulation as usual.</p>
+</section>
+<section id="namd">
+<h3>NAMD<a class="headerlink" href="#namd" title="Link to this heading"></a></h3>
+<p>Add these IMD settings to your configuration file:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># Required IMD settings
+IMDon yes               ; Enable IMD functionality
+IMDversion 3            ; Use IMDv3 protocol (2/3)
+IMDport 8889            ; Network port for connection
+IMDwait on              ; Wait for client connection before starting (on/off)
+IMDfreq 100             ; Send data every 100 steps (transmission rate)
+
+# Data streams - specify what to send
+IMDsendTime yes         ; Send timing information (yes/no)
+IMDsendEnergies yes     ; Send energy information (yes/no)
+IMDsendBoxDimensions yes ; Send simulation box data (for PBC analysis) (yes/no)
+IMDsendPositions yes    ; Send coordinates (yes/no)
+IMDsendVelocities yes   ; Send velocity data (yes/no)
+IMDsendForces yes       ; Send force data (yes/no)
+
+# Coordinate processing
+IMDwrapPositions no    ; Don't wrap (i.e unwrap) coordinates into simulation box (yes/no)
+</pre></div>
+</div>
+<p>Run your NAMD simulation as usual.</p>
+</section>
+</section>
+<section id="basic-usage">
+<h2>Basic usage<a class="headerlink" href="#basic-usage" title="Link to this heading"></a></h2>
+<section id="connecting-to-a-running-simulation">
+<h3>Connecting to a running simulation<a class="headerlink" href="#connecting-to-a-running-simulation" title="Link to this heading"></a></h3>
+<p>Once your simulation is running with IMD enabled:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">MDAnalysis</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mda</span>
+
+<span class="c1"># Connect to the simulation</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="s2">"topol.tpr"</span><span class="p">,</span> <span class="s2">"imd://localhost:8889"</span><span class="p">,</span> <span class="n">buffer_size</span><span class="o">=</span><span class="mi">10</span><span class="o">*</span><span class="mi">1024</span><span class="o">*</span><span class="mi">1024</span><span class="p">)</span>
+
+<span class="c1"># Select atoms for analysis</span>
+<span class="n">selected_atoms</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">select_atoms</span><span class="p">(</span><span class="s2">"protein and name CA"</span><span class="p">)</span>
+
+<span class="c1"># Streaming analysis loop</span>
+<span class="k">for</span> <span class="n">ts</span> <span class="ow">in</span> <span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Time: </span><span class="si">{</span><span class="n">ts</span><span class="o">.</span><span class="n">time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> ps, Step: </span><span class="si">{</span><span class="n">ts</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'step'</span><span class="p">,</span><span class="w"> </span><span class="s1">'N/A'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="c1"># Your analysis code here</span>
+    <span class="n">center_of_mass</span> <span class="o">=</span> <span class="n">selected_atoms</span><span class="o">.</span><span class="n">center_of_mass</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Protein COM: </span><span class="si">{</span><span class="n">center_of_mass</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">buffer_size</span></code> parameter (10 MB = 10*1024*1024 bytes in this example) controls the buffer used by <a class="reference external" href="https://imdclient.readthedocs.io/">imdclient</a> to temporarily store data received from the socket. This buffer accounts for speed differences between the producer (simulation engine) and receiver (analysis code), preventing data loss when analysis is slower than data transmission. A larger buffer is more suitable for systems with many atoms or high transmission frequencies. For more details on buffer management and optimization, see the <a class="reference internal" href="#buffer-management">buffer-management</a> section.</p>
+<p>If you want to stop the analysis after a certain time, you can use the <code class="docutils literal notranslate"><span class="pre">break</span></code> statement:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">ts</span> <span class="ow">in</span> <span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">ts</span><span class="o">.</span><span class="n">time</span> <span class="o">&gt;</span> <span class="mi">1000</span><span class="p">:</span>   <span class="c1"># Stop after 1000 ps</span>
+        <span class="k">break</span>
+
+    <span class="c1"># Your analysis code here</span>
+    <span class="n">center_of_mass</span> <span class="o">=</span> <span class="n">selected_atoms</span><span class="o">.</span><span class="n">center_of_mass</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Protein COM: </span><span class="si">{</span><span class="n">center_of_mass</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="real-time-quality-control">
+<h3>Real-time quality control<a class="headerlink" href="#real-time-quality-control" title="Link to this heading"></a></h3>
+<p>Monitor simulation health in real-time:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">MDAnalysis</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mda</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">MDAnalysis.lib.distances</span><span class="w"> </span><span class="kn">import</span> <span class="n">calc_bonds</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># Connect to simulation streaming positions, box dimensions, and energies</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="s2">"system.tpr"</span><span class="p">,</span> <span class="s2">"imd://localhost:8889"</span><span class="p">)</span>
+
+<span class="n">previous_positions</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="k">for</span> <span class="n">ts</span> <span class="ow">in</span> <span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="p">:</span>
+    <span class="n">current_positions</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">positions</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+    <span class="c1"># Check for simulation artifacts using PBC-aware distance calculation</span>
+    <span class="k">if</span> <span class="n">previous_positions</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">displacements</span> <span class="o">=</span> <span class="n">calc_bonds</span><span class="p">(</span><span class="n">previous_positions</span><span class="p">,</span> <span class="n">current_positions</span><span class="p">,</span> <span class="n">box</span><span class="o">=</span><span class="n">ts</span><span class="o">.</span><span class="n">dimensions</span><span class="p">)</span>
+        <span class="n">max_displacement</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">displacements</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">max_displacement</span> <span class="o">&gt;</span> <span class="mf">10.0</span><span class="p">:</span>  <span class="c1"># Atoms moved &gt; 10 Å in one step</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"WARNING: Large displacement detected at </span><span class="si">{</span><span class="n">ts</span><span class="o">.</span><span class="n">time</span><span class="si">}</span><span class="s2"> ps: </span><span class="si">{</span><span class="n">max_displacement</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Å"</span><span class="p">)</span>
+
+    <span class="c1"># Monitor energies for NAMD and GROMACS only</span>
+    <span class="n">energy</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"potential_energy"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">energy</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Potential energy: </span><span class="si">{</span><span class="n">energy</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> kJ/mol"</span><span class="p">)</span>
+
+    <span class="n">previous_positions</span> <span class="o">=</span> <span class="n">current_positions</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="advanced-features">
+<h2>Advanced features<a class="headerlink" href="#advanced-features" title="Link to this heading"></a></h2>
+<section id="buffer-management">
+<span id="id8"></span><h3>Buffer management<a class="headerlink" href="#buffer-management" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">buffer_size</span></code> parameter (specified in bytes) controls how much data imdclient can temporarily store while managing speed differences between simulation and analysis. For compute-intensive analysis, increase the buffer size to reduce communication overhead:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Larger buffer for demanding scenarios (50 MB = 50*1024*1024 bytes)</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="s2">"topol.tpr"</span><span class="p">,</span> <span class="s2">"imd://localhost:8889"</span><span class="p">,</span> <span class="n">buffer_size</span><span class="o">=</span><span class="mi">50</span><span class="o">*</span><span class="mi">1024</span><span class="o">*</span><span class="mi">1024</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For further information about buffer behavior and usage, see <a class="reference external" href="https://imdclient.readthedocs.io/en/latest/api.html#imdclient.IMDClient.IMDFrameBuffer" title="(in IMDClient v0.3)"><code class="xref py py-class docutils literal notranslate"><span class="pre">imdclient.IMDClient.IMDFrameBuffer</span></code></a> and <a class="reference external" href="https://imdclient.readthedocs.io/en/latest/api.html#imdclient.IMDClient.IMDFrame" title="(in IMDClient v0.3)"><code class="xref py py-class docutils literal notranslate"><span class="pre">imdclient.IMDClient.IMDFrame</span></code></a>.</p>
+</section>
+<section id="connection-management">
+<h3>Connection management<a class="headerlink" href="#connection-management" title="Link to this heading"></a></h3>
+<p>Always ensure proper cleanup, especially in interactive environments like Jupyter notebooks and other interactive environments:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">MDAnalysis</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mda</span>
+
+<span class="n">u</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">error</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="s2">"topol.tpr"</span><span class="p">,</span> <span class="s2">"imd://localhost:8889"</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">ts</span> <span class="ow">in</span> <span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="p">:</span>
+        <span class="c1"># Your analysis here</span>
+        <span class="k">pass</span>
+
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="c1"># Log error but don't re-raise yet</span>
+    <span class="n">error</span> <span class="o">=</span> <span class="n">e</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error during streaming: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">finally</span><span class="p">:</span>
+    <span class="c1"># Always close the connection first</span>
+    <span class="k">if</span> <span class="n">u</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+<span class="c1"># Re-raise after cleanup is done</span>
+<span class="k">if</span> <span class="n">error</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="n">error</span>
+</pre></div>
+</div>
+</section>
+<section id="available-data">
+<h3>Available Data<a class="headerlink" href="#available-data" title="Link to this heading"></a></h3>
+<p>The IMDReader provides access to additional simulation data through <code class="docutils literal notranslate"><span class="pre">ts.data</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dt</span></code>: Time step size in picoseconds</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">step</span></code>: Current simulation step number</p></li>
+<li><p>Energy terms: <code class="docutils literal notranslate"><span class="pre">potential_energy</span></code>, <code class="docutils literal notranslate"><span class="pre">total_energy</span></code>, and the other energy fields (available as an option in NAMD and GROMACS only); the energy term names are the keys documented on <a class="reference external" href="https://imdclient.readthedocs.io/en/latest/api.html#imdclient.IMDClient.IMDFrame" title="(in IMDClient v0.3)"><code class="xref py py-class docutils literal notranslate"><span class="pre">imdclient.IMDClient.IMDFrame</span></code></a>.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">ts</span> <span class="ow">in</span> <span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Step </span><span class="si">{</span><span class="n">ts</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'step'</span><span class="p">]</span><span class="si">}</span><span class="s2">: dt=</span><span class="si">{</span><span class="n">ts</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s1">'dt'</span><span class="p">]</span><span class="si">}</span><span class="s2"> ps"</span><span class="p">)</span>
+
+    <span class="c1"># Energy terms available only when IMD-streaming from NAMD and GROMACS only</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">ts</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'dt'</span><span class="p">,</span> <span class="s1">'step'</span><span class="p">]:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="integration-with-mdanalysis-tools">
+<h2>Integration with MDAnalysis tools<a class="headerlink" href="#integration-with-mdanalysis-tools" title="Link to this heading"></a></h2>
+<p>Most MDAnalysis analysis functions and classes work with streaming data, but some limitations apply:</p>
+<section id="compatible-analysis-functions-and-classes">
+<h3>Compatible analysis functions and classes<a class="headerlink" href="#compatible-analysis-functions-and-classes" title="Link to this heading"></a></h3>
+<p><strong>What works with streaming:</strong></p>
+<ul class="simple">
+<li><p><strong>Single-frame calculations</strong>: Analyses that work on individual timesteps, for example:</p>
+<ul>
+<li><p>Within-frame: <a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/core/groups.html#MDAnalysis.core.groups.AtomGroup.center_of_mass" title="(in MDAnalysis v2.11.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">center_of_mass()</span></code></a>, <a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/core/groups.html#MDAnalysis.core.groups.AtomGroup.radius_of_gyration" title="(in MDAnalysis v2.11.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">radius_of_gyration()</span></code></a></p></li>
+<li><p>Within-frame: <a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/analysis/distances.html#MDAnalysis.analysis.distances.distance_array" title="(in MDAnalysis v2.11.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">distance_array()</span></code></a> for pairwise distances between atom groups</p></li>
+<li><p>Between-frames: <a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/lib/distances.html#MDAnalysis.lib.distances.calc_bonds" title="(in MDAnalysis v2.11.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">calc_bonds()</span></code></a> for displacement calculations comparing consecutive frames</p></li>
+<li><p>Between-frames: Frame-to-frame RMSD calculations using <a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/analysis/rms.html#MDAnalysis.analysis.rms.rmsd" title="(in MDAnalysis v2.11.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">rmsd()</span></code></a> with stored reference coordinates</p></li>
+<li><p>Within-frame: Real-time monitoring using <a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/core/groups.html#MDAnalysis.core.groups.AtomGroup.center_of_mass" title="(in MDAnalysis v2.11.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">center_of_mass()</span></code></a> for quality control checks</p></li>
+</ul>
+</li>
+<li><p><strong>Accumulative analyses</strong>: Building results incrementally across frames using <a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/analysis/base.html#MDAnalysis.analysis.base.AnalysisBase" title="(in MDAnalysis v2.11.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnalysisBase</span></code></a> patterns, for example:</p>
+<ul>
+<li><p><a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/analysis/rdf.html#MDAnalysis.analysis.rdf.InterRDF" title="(in MDAnalysis v2.11.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">InterRDF</span></code></a> - Frame-by-frame radial distribution function calculations</p></li>
+<li><p><a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/analysis/dihedrals.html#MDAnalysis.analysis.dihedrals.Dihedral" title="(in MDAnalysis v2.11.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dihedral</span></code></a> - Dihedral angle accumulation for conformational analysis</p></li>
+<li><p><a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/analysis/lineardensity.html#MDAnalysis.analysis.lineardensity.LinearDensity" title="(in MDAnalysis v2.11.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearDensity</span></code></a> - Density profile building over streaming frames</p></li>
+</ul>
+</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Passing any <em>backend</em> other than <code class="docutils literal notranslate"><span class="pre">backend=&quot;serial&quot;</span></code> to these analysis classes will cause them to fail since streams are single-pass and forward-only.</p>
+</div>
+<p><strong>What doesn’t work:</strong></p>
+<ul class="simple">
+<li><p><strong>Multi-pass analyses</strong>: Methods requiring multiple trajectory passes, for example:</p>
+<ul>
+<li><p><a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/analysis/rms.html#MDAnalysis.analysis.rms.RMSD" title="(in MDAnalysis v2.11.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RMSD</span></code></a> - Needs reference structure alignment across all frames / entire trajectory</p></li>
+<li><p><a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/analysis/pca.html#MDAnalysis.analysis.pca.PCA" title="(in MDAnalysis v2.11.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">PCA</span></code></a> - Principal component analysis requires full trajectory</p></li>
+</ul>
+</li>
+<li><p><strong>Global trajectory methods</strong>: Analyses needing simultaneous access to all frames, for example:</p>
+<ul>
+<li><p><a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/coordinates/base.html#MDAnalysis.coordinates.base.ProtoReader.timeseries" title="(in MDAnalysis v2.11.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">timeseries()</span></code></a> - Bulk coordinate extraction</p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">encore</span></code> - Ensemble similarity calculations</p></li>
+</ul>
+</li>
+</ul>
+<p><strong>Example streaming-compatible analyses:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">MDAnalysis.analysis</span><span class="w"> </span><span class="kn">import</span> <span class="n">distances</span>
+
+<span class="n">u</span> <span class="o">=</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="s2">"system.tpr"</span><span class="p">,</span> <span class="s2">"imd://localhost:8889"</span><span class="p">)</span>
+
+<span class="c1"># Select atoms once outside the loop (best practice for performance)</span>
+<span class="n">protein</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">select_atoms</span><span class="p">(</span><span class="s2">"protein"</span><span class="p">)</span>
+<span class="n">selection1</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">select_atoms</span><span class="p">(</span><span class="s2">"resid 1-10"</span><span class="p">)</span>
+<span class="n">selection2</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">select_atoms</span><span class="p">(</span><span class="s2">"resid 50-60"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">ts</span> <span class="ow">in</span> <span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="p">:</span>
+    <span class="c1"># Distance calculations work normally</span>
+    <span class="n">rg</span> <span class="o">=</span> <span class="n">protein</span><span class="o">.</span><span class="n">radius_of_gyration</span><span class="p">()</span>
+
+    <span class="c1"># Contact analysis</span>
+    <span class="n">dist_array</span> <span class="o">=</span> <span class="n">distances</span><span class="o">.</span><span class="n">distance_array</span><span class="p">(</span><span class="n">selection1</span><span class="o">.</span><span class="n">positions</span><span class="p">,</span> <span class="n">selection2</span><span class="o">.</span><span class="n">positions</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="important-limitations">
+<span id="limitations"></span><h2>Important limitations<a class="headerlink" href="#important-limitations" title="Link to this heading"></a></h2>
+<p>Streaming analysis has fundamental constraints due to its real-time nature:</p>
+<section id="data-access-limitations">
+<h3>Data access limitations<a class="headerlink" href="#data-access-limitations" title="Link to this heading"></a></h3>
+<ul>
+<li><p><strong>No random access</strong>: Cannot jump to arbitrary frames or seek backwards</p></li>
+<li><p><strong>Forward-only</strong>: Can only iterate through frames as they arrive</p></li>
+<li><p><strong>Single-use</strong>: Cannot restart iteration once the stream is consumed</p></li>
+<li><p><strong>No trajectory length</strong>: Total frame count unknown until simulation ends</p></li>
+<li><p><strong>No independent copies</strong>: Cannot create multiple reader instances for the same stream</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Multiple client connections to the same IMD port may be possible with some MD engines. For details on engine-specific behavior, see the <a class="reference external" href="https://imdclient.readthedocs.io/">imdclient documentation</a>.</p>
+</div>
+</li>
+</ul>
+</section>
+<section id="analysis-constraints">
+<span id="id9"></span><h3>Analysis constraints<a class="headerlink" href="#analysis-constraints" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>No timeseries methods</strong>: Cannot use <code class="docutils literal notranslate"><span class="pre">trajectory.timeseries()</span></code></p></li>
+<li><p><strong>No bulk operations</strong>: Cannot extract all data at once</p></li>
+<li><p><strong>Limited multiprocessing</strong>: Cannot split across processes</p></li>
+<li><p><strong>Single client</strong>: Only one reader per IMD stream (engine-dependent)</p></li>
+</ul>
+</section>
+<section id="practical-considerations">
+<h3>Practical considerations<a class="headerlink" href="#practical-considerations" title="Link to this heading"></a></h3>
+<p><strong>Forward iteration works correctly:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># This WILL work - forward iteration</span>
+<span class="k">for</span> <span class="n">ts</span> <span class="ow">in</span> <span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="p">:</span>
+    <span class="n">analysis_data</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">calculate_something</span><span class="p">(</span><span class="n">ts</span><span class="p">))</span>
+</pre></div>
+</div>
+<p><strong>Forward iteration with positive step size works correctly:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># This WILL work - forward iteration with data every 10th frame</span>
+<span class="k">for</span> <span class="n">ts</span> <span class="ow">in</span> <span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="p">[::</span><span class="mi">10</span><span class="p">]:</span>
+    <span class="n">analysis_data</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">calculate_something</span><span class="p">(</span><span class="n">ts</span><span class="p">))</span>
+</pre></div>
+</div>
+<p><strong>Forward iteration using `next()` works correctly:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># This WILL work - forward iteration using `next()`</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+    <span class="n">ts</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="o">.</span><span class="n">next</span><span class="p">()</span>
+    <span class="n">analysis_data</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">calculate_something</span><span class="p">(</span><span class="n">ts</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The approach with <code class="docutils literal notranslate"><span class="pre">next()</span></code> is quite flexible. It does <em>not</em> close the stream, unlike any of the approaches that directly iterate over the <code class="docutils literal notranslate"><span class="pre">trajectory</span></code> object.</p>
+</div>
+<p><strong>Random frame access will fail:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># This will NOT work - random access</span>
+<span class="n">ts</span> <span class="o">=</span> <span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="p">[</span><span class="mi">10</span><span class="p">]</span>  <span class="c1"># TypeError</span>
+</pre></div>
+</div>
+<p><strong>Backward iteration will fail:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># This will NOT work - backwards iteration</span>
+<span class="k">for</span> <span class="n">ts</span> <span class="ow">in</span> <span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>  <span class="c1"># ValueError</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+<p><strong>Setting end-frames is not supported:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># This will NOT work - cannot set stop index</span>
+<span class="k">for</span> <span class="n">ts</span> <span class="ow">in</span> <span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="p">[:</span><span class="mi">10</span><span class="p">]:</span>  <span class="c1"># ValueError</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+<p>However, you can break at a specific frame manually and effectively set the end frame:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">ts</span> <span class="ow">in</span> <span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">ts</span><span class="o">.</span><span class="n">frame</span> <span class="o">&gt;=</span> <span class="mi">10</span><span class="p">:</span>
+        <span class="k">break</span>
+     <span class="k">pass</span>
+</pre></div>
+</div>
+<p>This approach also works if you want to break at a specific time, not just a frame:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">ts</span> <span class="ow">in</span> <span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">ts</span><span class="o">.</span><span class="n">time</span> <span class="o">&gt;=</span> <span class="mi">1000</span><span class="p">:</span>   <span class="c1"># Stop after 1000 ps</span>
+        <span class="k">break</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+<p><strong>Restarting iteration after `break` will not work as expected:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Start iteration and break (here: after first frame)</span>
+<span class="k">for</span> <span class="n">ts</span> <span class="ow">in</span> <span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="p">:</span>
+    <span class="k">break</span>
+
+<span class="c1"># Will NOT work and raise 'RuntimeError: IMDReader: Cannot reopen stream'</span>
+<span class="c1"># You must recreate the Universe object to restart trajectory iteration</span>
+<span class="k">for</span> <span class="n">ts</span> <span class="ow">in</span> <span class="n">u</span><span class="o">.</span><span class="n">trajectory</span><span class="p">:</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="see-also">
+<h2>See Also<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../examples/other/streaming_imd.html"><span class="std std-ref">MDAnalysis examples</span></a> provides a collection of examples for using IMDv3 streaming with MDAnalysis</p></li>
+<li><p><a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/coordinates/IMD.html#MDAnalysis.coordinates.IMD.IMDReader" title="(in MDAnalysis v2.11.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IMDReader</span></code></a> - Technical API documentation</p></li>
+<li><p><a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/coordinates/base.html#MDAnalysis.coordinates.base.StreamReaderBase" title="(in MDAnalysis v2.11.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">StreamReaderBase</span></code></a> - Base class for streaming readers</p></li>
+<li><p><a class="reference external" href="https://imdclient.readthedocs.io/">imdclient documentation</a> - Complete imdclient package documentation</p></li>
+<li><p><a class="reference external" href="https://imdclient.readthedocs.io/en/latest/protocol_v3.html">IMDv3 protocol specification</a> - Technical protocol details</p></li>
+</ul>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<div class="docutils container" id="id10">
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="footcite-imdv1-2001" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id4">2</a>)</span>
+<p>John E. Stone, Justin Gullingsrud, and Klaus Schulten. A system for interactive molecular dynamics simulation. In <em>Proceedings of the 2001 Symposium on Interactive 3D Graphics</em>, I3D ‘01, 191–194. New York, NY, USA, 2001. Association for Computing Machinery. URL: <a class="reference external" href="https://doi.org/10.1145/364338.364398">https://doi.org/10.1145/364338.364398</a>, <a class="reference external" href="https://doi.org/10.1145/364338.364398">doi:10.1145/364338.364398</a>.</p>
+</aside>
+<aside class="footnote brackets" id="footcite-imdv2" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id5">2</a>)</span>
+<p>Interactive molecular dynamics simulation. URL: <a class="reference external" href="https://www.ks.uiuc.edu/Research/vmd/imd/">https://www.ks.uiuc.edu/Research/vmd/imd/</a> (visited on 2024-10-09).</p>
+</aside>
+<aside class="footnote brackets" id="footcite-imdclient-2026" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id6">2</a>,<a role="doc-backlink" href="#id7">3</a>)</span>
+<p>Amruthesh Thirumalaiswamy, Lawson J. Woods, Heekun Cho, Hugo MacDermott-Opeskin, Jennifer Clark, Irfan Alibay, Yuxuan Zhuang, Oliver Beckstein, and Matthias Heyden. Streaming molecular dynamics simulation data for on-the-fly processing and analysis. <em>Journal of Chemical Theory and Computation</em>, 22(18):9260–9273, 2026. URL: <a class="reference external" href="https://doi.org/10.1021/acs.jctc.6c01055">https://doi.org/10.1021/acs.jctc.6c01055</a>, <a class="reference external" href="https://doi.org/10.1021/acs.jctc.6c01055">doi:10.1021/acs.jctc.6c01055</a>.</p>
+</aside>
+</aside>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="gsd.html" class="btn btn-neutral float-left" title="GSD (HOOMD GSD file)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="in.html" class="btn btn-neutral float-right" title="IN, FHIAIMS (FHI-aims input files)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019-2026, Lily Wang, Irfan Alibay, Patricio Barletta, Cédric Bouysset, Rubén Chaves, Jan Domanski, Bjarne Feddersen, Mike Henry, Florent Langenfeld, Hugo MacDermott-Opeskin, Micaela Matta, Rocco Meli, Mahfuza Humayra Mohona, Francesco Siciliani, Paul Smith, Mieczyslaw Torchala, Mark Verma, Yu-Yuan (Stuart) Yang, Yuxuan Zhuang, Richard J. Gowers, and Oliver Beckstein..</p>
+  </div>
+
+  
+
+<div class="footer"><p>Please see
+    our <a href="https://www.mdanalysis.org/pages/privacy/">Privacy Policy</a>
+    to learn how <a href="https://www.mdanalysis.org">MDAnalysis</a> collects data.</p>
+    <script data-goatcounter="https://mdanalysis.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</div>
+
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    var versions_json_url = 'https://userguide.mdanalysis.org/versions.json'
+</script>
+
+<div class="rst-versions" data-toggle="rst-versions" role="note"
+     aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"></span>
+        
+      <span class="fa fa-caret-down"></span>
+    </span>
+
+    <div class="rst-other-versions">
+        <dl id="versionselector">
+            <dt>Other Versions</dt>
+        </dl>
+
+    </div>
+</div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

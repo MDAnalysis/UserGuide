@@ -33,6 +33,12 @@
     "version": "2.10.0",
     "display": "2.10.0",
     "url": "https://userguide.mdanalysis.org/2.10.0",
+    "latest": false
+  },
+  {
+    "version": "2.11.0",
+    "display": "2.11.0",
+    "url": "https://userguide.mdanalysis.org/2.11.0",
     "latest": true
   },
   {

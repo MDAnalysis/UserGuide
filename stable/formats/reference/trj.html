@@ -70,7 +70,7 @@
   
   
     <div class="version">
-      2.10.0
+      2.11.0
     </div>
   
 
@@ -143,6 +143,7 @@
 <li class="toctree-l2"><a class="reference internal" href="gms.html">GMS (Gamess trajectory)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="gro.html">GRO (GROMACS structure file)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="gsd.html">GSD (HOOMD GSD file)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="imd.html">IMD (Data streamed via Interactive Molecular Dynamics protocol v3)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="in.html">IN, FHIAIMS (FHI-aims input files)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="inpcrd.html">INPCRD, RESTRT (AMBER restart files)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="itp.html">ITP (GROMACS portable topology files)</a></li>
@@ -234,7 +235,7 @@
 <table class="docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><strong>Coordinate reader</strong></p></td>
-<td><p><a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/coordinates/TRJ.html#MDAnalysis.coordinates.TRJ.TRJReader" title="(in MDAnalysis v2.10.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">MDAnalysis.coordinates.TRJ.TRJReader</span></code></a></p></td>
+<td><p><a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/coordinates/TRJ.html#MDAnalysis.coordinates.TRJ.TRJReader" title="(in MDAnalysis v2.11.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">MDAnalysis.coordinates.TRJ.TRJReader</span></code></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -245,7 +246,7 @@
 suffix ‘.crd’. This extension conflicts with the CHARMM CRD
 format and MDAnalysis <em>will not correctly autodetect AMBER “.crd”
 trajectories</em>. Instead, explicitly provide the <code class="docutils literal notranslate"><span class="pre">format=&quot;TRJ&quot;</span></code>
-argument to <a class="reference external" href="https://docs.mdanalysis.org/2.10.0/documentation_pages/core/universe.html#MDAnalysis.core.universe.Universe" title="(in MDAnalysis v2.10.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Universe</span></code></a>:</p>
+argument to <a class="reference external" href="https://docs.mdanalysis.org/2.11.0/documentation_pages/core/universe.html#MDAnalysis.core.universe.Universe" title="(in MDAnalysis v2.11.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Universe</span></code></a>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">u</span> <span class="o">=</span> <span class="n">MDAnalysis</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="s2">"top.prmtop"</span><span class="p">,</span> <span class="s2">"traj.crd"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"TRJ"</span><span class="p">)</span>
 </pre></div>
 </div>
