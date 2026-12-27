@@ -165,6 +165,7 @@ intersphinx_mapping = {
     "python": ("https://docs.python.org/3/", None),
     "numpy": ("https://numpy.org/doc/stable/", None),
     "mdanalysis": (f"https://docs.mdanalysis.org/{mda_version}/", None),
+    "imdclient": ("https://imdclient.readthedocs.io/en/latest/", None),
     "pytest": ("https://docs.pytest.org/en/latest/", None),
     "chemfiles": ("https://chemfiles.org/chemfiles.py/latest/", None),
     "parmed": ("https://parmed.github.io/ParmEd/html/", None),
