@@ -203,12 +203,12 @@ General conventions
 Assertions
 ----------
 
-Use plain ``assert`` statements for comparing single integer values, e.g. ::
+Use plain ``assert`` statements for comparing single exact values, such as integers, booleans or strings e.g. ::
 
     def test_foo_is_length_3(foo):
         assert len(foo) == 3
 
-For single float comparisons, do not manually round off the value and use plain ``assert`` statements, instead make use of :func:`~pytest.approx` e.g. ::
+For single float comparisons, do not manually round off the value and use plain ``assert`` statements. Instead make use of :func:`~pytest.approx` e.g. ::
 
     import pytest
 
@@ -225,21 +225,35 @@ To check equality up to a certain precision for iterables of floats, use :func:`
         u = mda.Universe(PDB_small)
         assert_allclose(u.atoms.positions, ref.atoms.positions, atol=0, rtol=1e-7)
 
-To test for exact equality (e.g. integers, booleans, strings), use :func:`~numpy.testing.assert_equal` from :mod:`numpy.testing`. As with :func:`~numpy.testing.assert_allclose`, this should be used for iterables of exact values as well. Do not iterate over and compare every single value. ::
+To test for exact equality of arrays or iterables (e.g. of integers, booleans or strings), use :func:`~numpy.testing.assert_equal` from :mod:`numpy.testing`. Do not iterate over and compare every single value. ::
 
     from numpy.testing import assert_equal
 
     def test_equal_arrays(array1, array2):
         assert_equal(array1, array2)
 
-Do not use ``assert_array_equal`` or ``assert_array_almost_equal`` from :mod:`numpy.testing` to compare array/array-like data structures. Instead, use :func:`~numpy.testing.assert_equal` or :func:`~numpy.testing.assert_allclose`. The former set of functions equate arrays and scalars, while the latter do not:
+When comparing array-like structures using :func:`~numpy.testing.assert_allclose` and :func:`~numpy.testing.assert_equal`, they will also test the shapes of the two structures are the same :
 
 .. ipython:: python
     :okexcept:
 
-    from numpy.testing import assert_equal, assert_array_equal
-    assert_array_equal([1], 1)
-    assert_equal([1], 1)
+    import numpy as np
+    from numpy.testing import assert_allclose, assert_equal
+
+    assert_equal(np.array([1, 2]), np.array([1, 2]))
+    assert_equal(np.array([1, 2]), np.array([[1], [2]]))
+    assert_allclose(np.array([1., 2.]), np.array([1., 2.]))
+    assert_allclose(np.array([1., 2.]), np.array([[1.], [2.]]))
+
+The only exception to this is when comparing scalars and numpy arrays, as here the scalar is broadcast over the shape of the array:
+
+.. ipython:: python
+    :okexcept: 
+
+    assert_allclose(np.array([1., 1., 1., 1.]), 1.)
+    assert_allclose(np.array([1., 1., 1., 1.]), 1., strict=True)
+    assert_equal(np.array([1, 1, 1, 1]), 1)
+    assert_equal(np.array([1, 1, 1, 1]), 1, strict=True)
 
 Do not use anything from :mod:`numpy.testing` that depends on ``nose``, such as ``assert_raises``.
 
