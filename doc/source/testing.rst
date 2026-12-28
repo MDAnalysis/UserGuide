@@ -273,7 +273,7 @@ When comparing array-like structures using :func:`~numpy.testing.assert_allclose
 The only exception to this is when comparing scalars and numpy arrays, as here the scalar is broadcast over the shape of the array:
 
 .. ipython:: python
-    :okexcept: 
+    :okexcept:
 
     assert_allclose(np.array([1., 1., 1., 1.]), 1.)
     assert_equal(np.array([1, 1, 1, 1]), 1)
