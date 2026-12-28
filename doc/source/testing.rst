@@ -203,6 +203,31 @@ General conventions
 Assertions
 ----------
 
+The table below summarises which assertion to use for each type of comparison.
+
+.. list-table::
+    :header-rows: 1
+    :widths: 30 35 35
+
+    * - Comparing
+      - Use
+      - Example
+    * - A single exact value (integer, boolean, string)
+      - plain ``assert``
+      - ``assert len(ag) == 3``
+    * - A single float
+      - :func:`pytest.approx`
+      - ``assert rmsd == pytest.approx(0.134)``
+    * - Arrays or iterables of floats
+      - :func:`~numpy.testing.assert_allclose`
+      - ``assert_allclose(pos, ref_pos)``
+    * - Arrays or iterables of exact values
+      - :func:`~numpy.testing.assert_equal`
+      - ``assert_equal(ag.indices, [0, 1, 2])``
+    * - Exceptions and warnings
+      - :func:`pytest.raises` / :func:`pytest.warns`
+      - ``with pytest.raises(ValueError):``
+
 Use plain ``assert`` statements for comparing single exact values, such as integers, booleans or strings e.g. ::
 
     def test_foo_is_length_3(foo):
@@ -232,7 +257,7 @@ To test for exact equality of arrays or iterables (e.g. of integers, booleans or
     def test_equal_arrays(array1, array2):
         assert_equal(array1, array2)
 
-When comparing array-like structures using :func:`~numpy.testing.assert_allclose` and :func:`~numpy.testing.assert_equal`, they will also test the shapes of the two structures are the same :
+When comparing array-like structures using :func:`~numpy.testing.assert_allclose` and :func:`~numpy.testing.assert_equal`, they will also test whether the shapes of the two structures are the same:
 
 .. ipython:: python
     :okexcept:
@@ -251,9 +276,7 @@ The only exception to this is when comparing scalars and numpy arrays, as here t
     :okexcept: 
 
     assert_allclose(np.array([1., 1., 1., 1.]), 1.)
-    assert_allclose(np.array([1., 1., 1., 1.]), 1., strict=True)
     assert_equal(np.array([1, 1, 1, 1]), 1)
-    assert_equal(np.array([1, 1, 1, 1]), 1, strict=True)
 
 Do not use anything from :mod:`numpy.testing` that depends on ``nose``, such as ``assert_raises``.
 
