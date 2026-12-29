@@ -370,49 +370,141 @@ line statistics you can add the <code class="docutils literal notranslate"><span
 <span id="testing-conventions"></span><h3>General conventions<a class="headerlink" href="#general-conventions" title="Link to this heading"></a></h3>
 <section id="assertions">
 <h4>Assertions<a class="headerlink" href="#assertions" title="Link to this heading"></a></h4>
-<p>Use plain <code class="docutils literal notranslate"><span class="pre">assert</span></code> statements for comparing single values, e.g.</p>
+<p>The table below summarises which assertion to use for each type of comparison.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 35.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Comparing</p></th>
+<th class="head"><p>Use</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A single exact value (integer, boolean, string)</p></td>
+<td><p>plain <code class="docutils literal notranslate"><span class="pre">assert</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">assert</span> <span class="pre">len(ag)</span> <span class="pre">==</span> <span class="pre">3</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>A single float</p></td>
+<td><p><a class="reference external" href="https://docs.pytest.org/en/latest/reference/reference.html#pytest.approx" title="(in pytest v10.0.0.dev339)"><code class="xref py py-func docutils literal notranslate"><span class="pre">pytest.approx()</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">assert</span> <span class="pre">rmsd</span> <span class="pre">==</span> <span class="pre">pytest.approx(0.134)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Arrays or iterables of floats</p></td>
+<td><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html#numpy.testing.assert_allclose" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">assert_allclose()</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">assert_allclose(pos,</span> <span class="pre">ref_pos)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Arrays or iterables of exact values</p></td>
+<td><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_equal.html#numpy.testing.assert_equal" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">assert_equal()</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">assert_equal(ag.indices,</span> <span class="pre">[0,</span> <span class="pre">1,</span> <span class="pre">2])</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Exceptions and warnings</p></td>
+<td><p><a class="reference external" href="https://docs.pytest.org/en/latest/reference/reference.html#pytest.raises" title="(in pytest v10.0.0.dev339)"><code class="xref py py-func docutils literal notranslate"><span class="pre">pytest.raises()</span></code></a> / <a class="reference external" href="https://docs.pytest.org/en/latest/reference/reference.html#pytest.warns" title="(in pytest v10.0.0.dev339)"><code class="xref py py-func docutils literal notranslate"><span class="pre">pytest.warns()</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">pytest.raises(ValueError):</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Use plain <code class="docutils literal notranslate"><span class="pre">assert</span></code> statements for comparing single exact values, such as integers, booleans or strings e.g.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_foo_is_length_3</span><span class="p">(</span><span class="n">foo</span><span class="p">):</span>
     <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">foo</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span>
 </pre></div>
 </div>
-<p>To check equality up to a certain precision (e.g. floating point numbers and iterables of floats), use <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_almost_equal.html#numpy.testing.assert_almost_equal" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">assert_almost_equal()</span></code></a> from <a class="reference external" href="https://numpy.org/doc/stable/reference/routines.testing.html#module-numpy.testing" title="(in NumPy v2.5)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">numpy.testing</span></code></a>. Do not manually round off the value and use plain <code class="docutils literal notranslate"><span class="pre">assert</span></code> statements. Do not use <code class="docutils literal notranslate"><span class="pre">pytest.approx</span></code>.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">numpy.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">assert_almost_equal</span>
+<p>For single float comparisons, do not manually round off the value and use plain <code class="docutils literal notranslate"><span class="pre">assert</span></code> statements. Instead make use of <a class="reference external" href="https://docs.pytest.org/en/latest/reference/reference.html#pytest.approx" title="(in pytest v10.0.0.dev339)"><code class="xref py py-func docutils literal notranslate"><span class="pre">approx()</span></code></a> e.g.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_a_is_b</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="k">assert</span> <span class="n">a</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>To check equality up to a certain precision for iterables of floats, use <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html#numpy.testing.assert_allclose" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">assert_allclose()</span></code></a> from <a class="reference external" href="https://numpy.org/doc/stable/reference/routines.testing.html#module-numpy.testing" title="(in NumPy v2.5)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">numpy.testing</span></code></a>. Note that in previous versions of MDAnalysis, <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_almost_equal.html#numpy.testing.assert_almost_equal" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">assert_almost_equal()</span></code></a> was often used; as of version 2.12.0, these have now all been replaced with <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html#numpy.testing.assert_allclose" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">assert_allclose()</span></code></a>.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">numpy.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">assert_allclose</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_equal_coordinates</span><span class="p">():</span>
     <span class="n">ref</span> <span class="o">=</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="n">PSF</span><span class="p">,</span> <span class="n">PDB_small</span><span class="p">)</span>
     <span class="n">u</span> <span class="o">=</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="n">PDB_small</span><span class="p">)</span>
-    <span class="n">assert_almost_equal</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">positions</span><span class="p">,</span> <span class="n">ref</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">positions</span><span class="p">)</span>
+    <span class="n">assert_allclose</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">positions</span><span class="p">,</span> <span class="n">ref</span><span class="o">.</span><span class="n">atoms</span><span class="o">.</span><span class="n">positions</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-7</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>To test for exact equality (e.g. integers, booleans, strings), use <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_equal.html#numpy.testing.assert_equal" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">assert_equal()</span></code></a> from <a class="reference external" href="https://numpy.org/doc/stable/reference/routines.testing.html#module-numpy.testing" title="(in NumPy v2.5)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">numpy.testing</span></code></a>. As with <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_almost_equal.html#numpy.testing.assert_almost_equal" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">assert_almost_equal()</span></code></a>, this should be used for iterables of exact values as well. Do not iterate over and compare every single value.</p>
+<p>To test for exact equality of arrays or iterables (e.g. of integers, booleans or strings), use <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_equal.html#numpy.testing.assert_equal" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">assert_equal()</span></code></a> from <a class="reference external" href="https://numpy.org/doc/stable/reference/routines.testing.html#module-numpy.testing" title="(in NumPy v2.5)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">numpy.testing</span></code></a>. Do not iterate over and compare every single value.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">numpy.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">assert_equal</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_equal_arrays</span><span class="p">(</span><span class="n">array1</span><span class="p">,</span> <span class="n">array2</span><span class="p">):</span>
     <span class="n">assert_equal</span><span class="p">(</span><span class="n">array1</span><span class="p">,</span> <span class="n">array2</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Do not use <code class="docutils literal notranslate"><span class="pre">assert_array_equal</span></code> or <code class="docutils literal notranslate"><span class="pre">assert_array_almost_equal</span></code> from <a class="reference external" href="https://numpy.org/doc/stable/reference/routines.testing.html#module-numpy.testing" title="(in NumPy v2.5)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">numpy.testing</span></code></a> to compare array/array-like data structures. Instead, use <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_equal.html#numpy.testing.assert_equal" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">assert_equal()</span></code></a> or <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_almost_equal.html#numpy.testing.assert_almost_equal" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">assert_almost_equal()</span></code></a>. The former set of functions equate arrays and scalars, while the latter do not:</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="kn">from</span><span class="w"> </span><span class="nn">numpy.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">assert_equal</span><span class="p">,</span> <span class="n">assert_array_equal</span>
+<p>When comparing array-like structures using <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html#numpy.testing.assert_allclose" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">assert_allclose()</span></code></a> and <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_equal.html#numpy.testing.assert_equal" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">assert_equal()</span></code></a>, they will also test whether the shapes of the two structures are the same:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="gp">In [2]: </span><span class="n">assert_array_equal</span><span class="p">([</span><span class="mi">1</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">In [2]: </span><span class="kn">from</span><span class="w"> </span><span class="nn">numpy.testing</span><span class="w"> </span><span class="kn">import</span> <span class="n">assert_allclose</span><span class="p">,</span> <span class="n">assert_equal</span>
 
-<span class="gp">In [3]: </span><span class="n">assert_equal</span><span class="p">([</span><span class="mi">1</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">In [3]: </span><span class="n">assert_equal</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]))</span>
+
+<span class="gp">In [4]: </span><span class="n">assert_equal</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">]]))</span>
 <span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">AssertionError</span><span class="g g-Whitespace">                            </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">assert_equal</span><span class="p">([</span><span class="mi">1</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">assert_equal</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">]]))</span>
 
-<span class="nn">File ~/work/UserGuide/UserGuide/.pixi/envs/default/lib/python3.12/site-packages/numpy/testing/_private/utils.py:408,</span> in <span class="ni">assert_equal</span><span class="nt">(actual, desired, err_msg, verbose, strict)</span>
-<span class="g g-Whitespace">    </span><span class="mi">406</span> <span class="c1"># isscalar test to check cases such as [np.nan] != np.nan</span>
-<span class="g g-Whitespace">    </span><span class="mi">407</span> <span class="k">if</span> <span class="n">isscalar</span><span class="p">(</span><span class="n">desired</span><span class="p">)</span> <span class="o">!=</span> <span class="n">isscalar</span><span class="p">(</span><span class="n">actual</span><span class="p">):</span>
-<span class="ne">--&gt; </span><span class="mi">408</span>     <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">410</span> <span class="k">try</span><span class="p">:</span>
-<span class="g g-Whitespace">    </span><span class="mi">411</span>     <span class="n">isdesnat</span> <span class="o">=</span> <span class="n">isnat</span><span class="p">(</span><span class="n">desired</span><span class="p">)</span>
+    <span class="p">[</span><span class="o">...</span> <span class="n">skipping</span> <span class="n">hidden</span> <span class="mi">2</span> <span class="n">frame</span><span class="p">]</span>
+
+<span class="nn">File ~/work/UserGuide/UserGuide/.pixi/envs/default/lib/python3.12/site-packages/numpy/testing/_private/utils.py:842,</span> in <span class="ni">assert_array_compare</span><span class="nt">(comparison, x, y, err_msg, verbose, header, precision, equal_nan, equal_inf, strict, names)</span>
+<span class="g g-Whitespace">    </span><span class="mi">835</span>         <span class="n">reason</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="se">\n</span><span class="s1">(dtypes </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">dtype</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">dtype</span><span class="si">}</span><span class="s1"> mismatch)'</span>
+<span class="g g-Whitespace">    </span><span class="mi">836</span>     <span class="n">msg</span> <span class="o">=</span> <span class="n">build_err_msg</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">],</span>
+<span class="g g-Whitespace">    </span><span class="mi">837</span>                         <span class="n">err_msg</span>
+<span class="g g-Whitespace">    </span><span class="mi">838</span>                         <span class="o">+</span> <span class="n">reason</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">839</span>                         <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="n">header</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">840</span>                         <span class="n">names</span><span class="o">=</span><span class="n">names</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">841</span>                         <span class="n">precision</span><span class="o">=</span><span class="n">precision</span><span class="p">)</span>
+<span class="ne">--&gt; </span><span class="mi">842</span>     <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">844</span> <span class="n">flagged</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bool</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">845</span> <span class="k">if</span> <span class="n">isnumber</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">and</span> <span class="n">isnumber</span><span class="p">(</span><span class="n">y</span><span class="p">):</span>
 
 <span class="ne">AssertionError</span>: 
-<span class="n">Items</span> <span class="n">are</span> <span class="ow">not</span> <span class="n">equal</span><span class="p">:</span>
- <span class="n">ACTUAL</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span>
- <span class="n">DESIRED</span><span class="p">:</span> <span class="mi">1</span>
+<span class="n">Arrays</span> <span class="n">are</span> <span class="ow">not</span> <span class="n">equal</span>
+
+<span class="p">(</span><span class="n">shapes</span> <span class="p">(</span><span class="mi">2</span><span class="p">,),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="n">mismatch</span><span class="p">)</span>
+ <span class="n">ACTUAL</span><span class="p">:</span> <span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+ <span class="n">DESIRED</span><span class="p">:</span> <span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">],</span>
+       <span class="p">[</span><span class="mi">2</span><span class="p">]])</span>
+
+<span class="gp">In [5]: </span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">]))</span>
+
+<span class="gp">In [6]: </span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.</span><span class="p">]]))</span>
+<span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">AssertionError</span><span class="g g-Whitespace">                            </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">assert_allclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.</span><span class="p">]]))</span>
+
+    <span class="p">[</span><span class="o">...</span> <span class="n">skipping</span> <span class="n">hidden</span> <span class="mi">1</span> <span class="n">frame</span><span class="p">]</span>
+
+<span class="nn">File ~/work/UserGuide/UserGuide/.pixi/envs/default/lib/python3.12/site-packages/numpy/testing/_private/utils.py:842,</span> in <span class="ni">assert_array_compare</span><span class="nt">(comparison, x, y, err_msg, verbose, header, precision, equal_nan, equal_inf, strict, names)</span>
+<span class="g g-Whitespace">    </span><span class="mi">835</span>         <span class="n">reason</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="se">\n</span><span class="s1">(dtypes </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">dtype</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">dtype</span><span class="si">}</span><span class="s1"> mismatch)'</span>
+<span class="g g-Whitespace">    </span><span class="mi">836</span>     <span class="n">msg</span> <span class="o">=</span> <span class="n">build_err_msg</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">],</span>
+<span class="g g-Whitespace">    </span><span class="mi">837</span>                         <span class="n">err_msg</span>
+<span class="g g-Whitespace">    </span><span class="mi">838</span>                         <span class="o">+</span> <span class="n">reason</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">839</span>                         <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="n">header</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">840</span>                         <span class="n">names</span><span class="o">=</span><span class="n">names</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">841</span>                         <span class="n">precision</span><span class="o">=</span><span class="n">precision</span><span class="p">)</span>
+<span class="ne">--&gt; </span><span class="mi">842</span>     <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">844</span> <span class="n">flagged</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bool</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">845</span> <span class="k">if</span> <span class="n">isnumber</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">and</span> <span class="n">isnumber</span><span class="p">(</span><span class="n">y</span><span class="p">):</span>
+
+<span class="ne">AssertionError</span>: 
+<span class="n">Not</span> <span class="n">equal</span> <span class="n">to</span> <span class="n">tolerance</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-07</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mi">0</span>
+
+<span class="p">(</span><span class="n">shapes</span> <span class="p">(</span><span class="mi">2</span><span class="p">,),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="n">mismatch</span><span class="p">)</span>
+ <span class="n">ACTUAL</span><span class="p">:</span> <span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">])</span>
+ <span class="n">DESIRED</span><span class="p">:</span> <span class="n">array</span><span class="p">([[</span><span class="mf">1.</span><span class="p">],</span>
+       <span class="p">[</span><span class="mf">2.</span><span class="p">]])</span>
+</pre></div>
+</div>
+<p>The only exception to this is when comparing scalars and numpy arrays, as here the scalar is broadcast over the shape of the array:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [7]: </span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">]),</span> <span class="mf">1.</span><span class="p">)</span>
+
+<span class="gp">In [8]: </span><span class="n">assert_equal</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span> <span class="mi">1</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Do not use anything from <a class="reference external" href="https://numpy.org/doc/stable/reference/routines.testing.html#module-numpy.testing" title="(in NumPy v2.5)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">numpy.testing</span></code></a> that depends on <code class="docutils literal notranslate"><span class="pre">nose</span></code>, such as <code class="docutils literal notranslate"><span class="pre">assert_raises</span></code>.</p>
@@ -433,13 +525,13 @@ line statistics you can add the <code class="docutils literal notranslate"><span
 </section>
 <section id="failing-tests">
 <h4>Failing tests<a class="headerlink" href="#failing-tests" title="Link to this heading"></a></h4>
-<p>To mark an expected failure, use <a class="reference external" href="https://docs.pytest.org/en/latest/reference/reference.html#pytest.mark.xfail" title="(in pytest v10.0.0.dev337)"><code class="xref py py-func docutils literal notranslate"><span class="pre">pytest.mark.xfail()</span></code></a> decorator:</p>
+<p>To mark an expected failure, use <a class="reference external" href="https://docs.pytest.org/en/latest/reference/reference.html#pytest.mark.xfail" title="(in pytest v10.0.0.dev339)"><code class="xref py py-func docutils literal notranslate"><span class="pre">pytest.mark.xfail()</span></code></a> decorator:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">xfail</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">tested_expected_failure</span><span class="p">():</span>
     <span class="k">assert</span> <span class="mi">1</span> <span class="o">==</span> <span class="mi">2</span>
 </pre></div>
 </div>
-<p>To manually fail a test, make a call to <a class="reference external" href="https://docs.pytest.org/en/latest/reference/reference.html#pytest.fail" title="(in pytest v10.0.0.dev337)"><code class="xref py py-func docutils literal notranslate"><span class="pre">pytest.fail()</span></code></a>:</p>
+<p>To manually fail a test, make a call to <a class="reference external" href="https://docs.pytest.org/en/latest/reference/reference.html#pytest.fail" title="(in pytest v10.0.0.dev339)"><code class="xref py py-func docutils literal notranslate"><span class="pre">pytest.fail()</span></code></a>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_open</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tmpdir</span><span class="p">):</span>
     <span class="n">outfile</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">tmpdir</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'lammps-writer-test.dcd'</span><span class="p">))</span>
     <span class="k">try</span><span class="p">:</span>
@@ -452,7 +544,7 @@ line statistics you can add the <code class="docutils literal notranslate"><span
 </section>
 <section id="skipping-tests">
 <h4>Skipping tests<a class="headerlink" href="#skipping-tests" title="Link to this heading"></a></h4>
-<p>To skip tests based on a condition, use <a class="reference external" href="https://docs.pytest.org/en/latest/reference/reference.html#pytest.mark.skipif" title="(in pytest v10.0.0.dev337)"><code class="xref py py-func docutils literal notranslate"><span class="pre">pytest.mark.skipif(condition)</span></code></a> decorator:</p>
+<p>To skip tests based on a condition, use <a class="reference external" href="https://docs.pytest.org/en/latest/reference/reference.html#pytest.mark.skipif" title="(in pytest v10.0.0.dev339)"><code class="xref py py-func docutils literal notranslate"><span class="pre">pytest.mark.skipif(condition)</span></code></a> decorator:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="k">try</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">shares_memory</span>
@@ -467,7 +559,7 @@ line statistics you can add the <code class="docutils literal notranslate"><span
     <span class="k">assert</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">shares_memory</span><span class="p">(</span><span class="n">original</span><span class="o">.</span><span class="n">ts</span><span class="o">.</span><span class="n">positions</span><span class="p">,</span> <span class="n">copy</span><span class="o">.</span><span class="n">ts</span><span class="o">.</span><span class="n">positions</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>To skip a test if a module is not available for importing, use <a class="reference external" href="https://docs.pytest.org/en/latest/reference/reference.html#pytest.importorskip" title="(in pytest v10.0.0.dev337)"><code class="xref py py-func docutils literal notranslate"><span class="pre">pytest.importorskip('module_name')</span></code></a></p>
+<p>To skip a test if a module is not available for importing, use <a class="reference external" href="https://docs.pytest.org/en/latest/reference/reference.html#pytest.importorskip" title="(in pytest v10.0.0.dev339)"><code class="xref py py-func docutils literal notranslate"><span class="pre">pytest.importorskip('module_name')</span></code></a></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_write_trajectory_netCDF4</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">universe</span><span class="p">,</span> <span class="n">outfile</span><span class="p">):</span>
     <span class="n">pytest</span><span class="o">.</span><span class="n">importorskip</span><span class="p">(</span><span class="s2">"netCDF4"</span><span class="p">)</span>
     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_test_write_trajectory</span><span class="p">(</span><span class="n">universe</span><span class="p">,</span> <span class="n">outfile</span><span class="p">)</span>
@@ -477,7 +569,7 @@ line statistics you can add the <code class="docutils literal notranslate"><span
 </section>
 <section id="fixtures">
 <h3>Fixtures<a class="headerlink" href="#fixtures" title="Link to this heading"></a></h3>
-<p>Use <a class="reference external" href="https://docs.pytest.org/en/latest/fixture.html">fixtures</a> as much as possible to reuse “resources” between test methods/functions. Pytest fixtures are functions that run before each test function that uses that fixture. A fixture is typically set up with the <a class="reference external" href="https://docs.pytest.org/en/latest/reference/reference.html#pytest.fixture" title="(in pytest v10.0.0.dev337)"><code class="xref py py-func docutils literal notranslate"><span class="pre">pytest.fixture()</span></code></a> decorator, over a function that returns the object you need:</p>
+<p>Use <a class="reference external" href="https://docs.pytest.org/en/latest/fixture.html">fixtures</a> as much as possible to reuse “resources” between test methods/functions. Pytest fixtures are functions that run before each test function that uses that fixture. A fixture is typically set up with the <a class="reference external" href="https://docs.pytest.org/en/latest/reference/reference.html#pytest.fixture" title="(in pytest v10.0.0.dev339)"><code class="xref py py-func docutils literal notranslate"><span class="pre">pytest.fixture()</span></code></a> decorator, over a function that returns the object you need:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">universe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">mda</span><span class="o">.</span><span class="n">Universe</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ref_filename</span><span class="p">)</span>
@@ -506,7 +598,7 @@ line statistics you can add the <code class="docutils literal notranslate"><span
                                           <span class="n">pbc</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">compound</span><span class="p">):</span>
     <span class="n">ref</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="o">.</span><span class="n">center_of_mass</span><span class="p">()</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">fragment</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
     <span class="n">com</span> <span class="o">=</span> <span class="n">fragment</span><span class="o">.</span><span class="n">center_of_mass</span><span class="p">(</span><span class="n">pbc</span><span class="o">=</span><span class="n">pbc</span><span class="p">,</span> <span class="n">compound</span><span class="o">=</span><span class="n">compound</span><span class="p">)</span>
-    <span class="n">assert_almost_equal</span><span class="p">(</span><span class="n">com</span><span class="p">,</span> <span class="n">ref</span><span class="p">,</span> <span class="n">decimal</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+    <span class="n">assert_allclose</span><span class="p">(</span><span class="n">com</span><span class="p">,</span> <span class="n">ref</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The code above runs <code class="docutils literal notranslate"><span class="pre">test_center_of_mass_compounds_special</span></code> 4 times with the following parameters:</p>

@@ -203,35 +203,80 @@ General conventions
 Assertions
 ----------
 
-Use plain ``assert`` statements for comparing single values, e.g. ::
+The table below summarises which assertion to use for each type of comparison.
+
+.. list-table::
+    :header-rows: 1
+    :widths: 30 35 35
+
+    * - Comparing
+      - Use
+      - Example
+    * - A single exact value (integer, boolean, string)
+      - plain ``assert``
+      - ``assert len(ag) == 3``
+    * - A single float
+      - :func:`pytest.approx`
+      - ``assert rmsd == pytest.approx(0.134)``
+    * - Arrays or iterables of floats
+      - :func:`~numpy.testing.assert_allclose`
+      - ``assert_allclose(pos, ref_pos)``
+    * - Arrays or iterables of exact values
+      - :func:`~numpy.testing.assert_equal`
+      - ``assert_equal(ag.indices, [0, 1, 2])``
+    * - Exceptions and warnings
+      - :func:`pytest.raises` / :func:`pytest.warns`
+      - ``with pytest.raises(ValueError):``
+
+Use plain ``assert`` statements for comparing single exact values, such as integers, booleans or strings e.g. ::
 
     def test_foo_is_length_3(foo):
         assert len(foo) == 3
 
-To check equality up to a certain precision (e.g. floating point numbers and iterables of floats), use :func:`~numpy.testing.assert_almost_equal` from :mod:`numpy.testing`. Do not manually round off the value and use plain ``assert`` statements. Do not use ``pytest.approx``. ::
+For single float comparisons, do not manually round off the value and use plain ``assert`` statements. Instead make use of :func:`~pytest.approx` e.g. ::
 
-    from numpy.testing import assert_almost_equal
+    import pytest
+
+    def test_a_is_b(a):
+        b = 1.0
+        assert a == pytest.approx(b)
+
+To check equality up to a certain precision for iterables of floats, use :func:`~numpy.testing.assert_allclose` from :mod:`numpy.testing`. Note that in previous versions of MDAnalysis, :func:`~numpy.testing.assert_almost_equal` was often used; as of version 2.12.0, these have now all been replaced with :func:`~numpy.testing.assert_allclose`. ::
+
+    from numpy.testing import assert_allclose
 
     def test_equal_coordinates():
         ref = mda.Universe(PSF, PDB_small)
         u = mda.Universe(PDB_small)
-        assert_almost_equal(u.atoms.positions, ref.atoms.positions)
+        assert_allclose(u.atoms.positions, ref.atoms.positions, atol=0, rtol=1e-7)
 
-To test for exact equality (e.g. integers, booleans, strings), use :func:`~numpy.testing.assert_equal` from :mod:`numpy.testing`. As with :func:`~numpy.testing.assert_almost_equal`, this should be used for iterables of exact values as well. Do not iterate over and compare every single value. ::
+To test for exact equality of arrays or iterables (e.g. of integers, booleans or strings), use :func:`~numpy.testing.assert_equal` from :mod:`numpy.testing`. Do not iterate over and compare every single value. ::
 
     from numpy.testing import assert_equal
 
     def test_equal_arrays(array1, array2):
         assert_equal(array1, array2)
 
-Do not use ``assert_array_equal`` or ``assert_array_almost_equal`` from :mod:`numpy.testing` to compare array/array-like data structures. Instead, use :func:`~numpy.testing.assert_equal` or :func:`~numpy.testing.assert_almost_equal`. The former set of functions equate arrays and scalars, while the latter do not:
+When comparing array-like structures using :func:`~numpy.testing.assert_allclose` and :func:`~numpy.testing.assert_equal`, they will also test whether the shapes of the two structures are the same:
 
 .. ipython:: python
     :okexcept:
 
-    from numpy.testing import assert_equal, assert_array_equal
-    assert_array_equal([1], 1)
-    assert_equal([1], 1)
+    import numpy as np
+    from numpy.testing import assert_allclose, assert_equal
+
+    assert_equal(np.array([1, 2]), np.array([1, 2]))
+    assert_equal(np.array([1, 2]), np.array([[1], [2]]))
+    assert_allclose(np.array([1., 2.]), np.array([1., 2.]))
+    assert_allclose(np.array([1., 2.]), np.array([[1.], [2.]]))
+
+The only exception to this is when comparing scalars and numpy arrays, as here the scalar is broadcast over the shape of the array:
+
+.. ipython:: python
+    :okexcept:
+
+    assert_allclose(np.array([1., 1., 1., 1.]), 1.)
+    assert_equal(np.array([1, 1, 1, 1]), 1)
 
 Do not use anything from :mod:`numpy.testing` that depends on ``nose``, such as ``assert_raises``.
 
@@ -329,7 +374,7 @@ Use the :func:`pytest.mark.parametrize` decorator to test the same function for 
                                               pbc, name, compound):
         ref = [a.center_of_mass() for a in fragment.groupby(name).values()]
         com = fragment.center_of_mass(pbc=pbc, compound=compound)
-        assert_almost_equal(com, ref, decimal=5)
+        assert_allclose(com, ref, rtol=1e-5, atol=0)
 
 .. role:: python(code)
    :language: python
